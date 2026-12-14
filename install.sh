@@ -150,12 +150,32 @@ if [ "$EXE_ASSOC" -eq 1 ]; then
         echo "    peringatan: binfmt belum aktif (butuh binfmt_misc + systemd-binfmt)"
     fi
 
+    cat > /usr/local/bin/wine-passthrough <<'WRAPPER'
+#!/usr/bin/env bash
+# Launcher Wine Passthrough untuk file manager.
+# Menjalankan aplikasi Windows sebagai root bila sudo tanpa password tersedia
+# (dibutuhkan tool hardware: raw disk / SATA-ATA passthrough), jika tidak
+# sebagai user biasa dengan CAP_SYS_RAWIO dari setcap.
+WINE=/opt/wine-patched/bin/wine
+if [ "$(id -u)" -eq 0 ]; then exec "$WINE" "$@"; fi
+if sudo -n true 2>/dev/null; then
+    envargs=()
+    for v in WINEPREFIX DISPLAY WAYLAND_DISPLAY XAUTHORITY; do
+        val="${!v:-}"
+        [ -n "$val" ] && envargs+=("$v=$val")
+    done
+    exec sudo -n env "${envargs[@]}" "$WINE" "$@"
+fi
+exec "$WINE" "$@"
+WRAPPER
+    chmod 755 /usr/local/bin/wine-passthrough
+
     cat > /usr/share/applications/wine-passthrough.desktop <<'EOF'
 [Desktop Entry]
 Type=Application
 Name=Wine Passthrough
 Comment=Jalankan aplikasi Windows dengan Wine Passthrough
-Exec=/opt/wine-patched/bin/wine %f
+Exec=/usr/local/bin/wine-passthrough %f
 MimeType=application/x-ms-dos-executable;application/x-msdownload;application/vnd.microsoft.portable-executable;
 Terminal=false
 Categories=System;
