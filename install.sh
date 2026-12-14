@@ -11,6 +11,7 @@
 #   --link                 buat symlink /usr/local/bin/wine{,server} (default: tidak)
 #   --tarball <file>       pakai tarball lokal (unduhan dilewati bila SHA256 cocok)
 #   --no-cache             paksa unduh ulang, abaikan cache
+#   --exe-assoc            daftarkan .exe ke Wine Passthrough (binfmt_misc + desktop)
 #
 # Instalasi ulang memakai cache /var/cache/wine-passthrough bila SHA256 cocok,
 # sehingga tarball 152 MB tidak perlu diunduh berkali-kali.
@@ -31,12 +32,14 @@ fi
 REMOVE_DISTRO_WINE=0
 LINK=0
 NO_CACHE=0
+EXE_ASSOC=0
 TARBALL=""
 while [ $# -gt 0 ]; do
     case "$1" in
         --remove-distro-wine) REMOVE_DISTRO_WINE=1 ;;
         --link) LINK=1 ;;
         --no-cache) NO_CACHE=1 ;;
+        --exe-assoc) EXE_ASSOC=1 ;;
         --tarball)
             shift
             if [ -z "${1:-}" ]; then echo "error: --tarball butuh path file" >&2; exit 1; fi
@@ -123,6 +126,55 @@ if [ "$LINK" -eq 1 ]; then
 else
     echo "==> Symlink dilewati. Tambahkan sendiri bila mau, misalnya:"
     echo "    alias wine=/opt/wine-patched/bin/wine"
+fi
+
+if [ "$EXE_ASSOC" -eq 1 ]; then
+    echo "==> Mendaftarkan file .exe ke Wine Passthrough (binfmt_misc + desktop)"
+
+    # Registrasi lama dari paket wine distro bisa tertinggal dan menunjuk ke
+    # interpreter yang sudah tidak ada. Bersihkan hanya bila memang rusak.
+    if [ -e /proc/sys/fs/binfmt_misc/DOSWin ] && \
+       grep -q 'interpreter /usr/bin/wine$' /proc/sys/fs/binfmt_misc/DOSWin 2>/dev/null; then
+        echo "    Menghapus registrasi lama 'DOSWin' yang menunjuk ke /usr/bin/wine (tidak ada)..."
+        echo -1 > /proc/sys/fs/binfmt_misc/DOSWin || true
+    fi
+
+    mkdir -p /etc/binfmt.d
+    # Magic ditulis literal ("MZ"), bukan hex; tanpa flag P karena sebagian
+    # kernel menolaknya (EINVAL). Wine tetap menerima path .exe sebagai argumen.
+    printf ':wine-passthrough:M::MZ::%s:\n' "/opt/wine-patched/bin/wine" > /etc/binfmt.d/wine-passthrough.conf
+    systemctl restart systemd-binfmt.service 2>/dev/null || true
+    if [ -e /proc/sys/fs/binfmt_misc/wine-passthrough ]; then
+        echo "    binfmt: OK (.exe dieksekusi lewat /opt/wine-patched/bin/wine)"
+    else
+        echo "    peringatan: binfmt belum aktif (butuh binfmt_misc + systemd-binfmt)"
+    fi
+
+    cat > /usr/share/applications/wine-passthrough.desktop <<'EOF'
+[Desktop Entry]
+Type=Application
+Name=Wine Passthrough
+Comment=Jalankan aplikasi Windows dengan Wine Passthrough
+Exec=/opt/wine-patched/bin/wine %f
+MimeType=application/x-ms-dos-executable;application/x-msdownload;application/vnd.microsoft.portable-executable;
+Terminal=false
+Categories=System;
+EOF
+    update-desktop-database /usr/share/applications 2>/dev/null || true
+    for mime in application/x-ms-dos-executable application/x-msdownload application/vnd.microsoft.portable-executable; do
+        xdg-mime default wine-passthrough.desktop "$mime" 2>/dev/null || true
+        if [ -n "${SUDO_USER:-}" ] && [ "$SUDO_USER" != "root" ]; then
+            sudo -u "$SUDO_USER" xdg-mime default wine-passthrough.desktop "$mime" 2>/dev/null || true
+        fi
+    done
+    echo "    desktop: wine-passthrough.desktop terpasang untuk file manager"
+    echo "    catatan: WINEPREFIX default ~/.wine; set WINEPREFIX bila ingin prefix lain."
+else
+    if [ -e /proc/sys/fs/binfmt_misc/DOSWin ] && \
+       grep -q 'interpreter /usr/bin/wine$' /proc/sys/fs/binfmt_misc/DOSWin 2>/dev/null; then
+        echo "catatan: registrasi binfmt lama 'DOSWin' menunjuk ke /usr/bin/wine yang sudah tidak ada."
+        echo "         Jalankan ulang dengan --exe-assoc untuk memperbaikinya."
+    fi
 fi
 
 echo ""

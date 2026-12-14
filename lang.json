@@ -77,7 +77,8 @@
     "faq8_p": "Untuk sekadar membuat USB bootable, Ventoy atau <code>dd</code> memang cukup. Rufus di sini hanya proof-of-concept: yang jadi fokus bukan Rufus-nya, tapi jalur device mentah (raw disk) dan SATA/ATA passthrough di lapisan driver Wine. Yang tidak punya padanan Linux mudah justru alat servis hardware: MPTool pabrikan SSD, firmware flasher, disk recovery, dan programmer hardware. Aplikasi seperti itu yang benar-benar terbantu.",
     "faq9_s": "Apakah patch ini akan masuk ke Wine resmi?",
     "faq9_p": "Scope-nya sengaja dibedakan: Wine resmi menggarap user-space, fork ini menggarap akses device di scope kernel/driver (raw disk, SG_IO, USB passthrough). Passthrough butuh hak istimewa (root/CAP_SYS_RAWIO) dan membuka hardware fisik ke aplikasi Windows, jadi kemungkinan besar tidak diterima upstream sebagai default. Fork ini tetap mengikuti Wine upstream dan di-rebase untuk pembaruan keamanan/kompatibilitas; bagian generik yang layak bisa diajukan terpisah. Kode dan riwayatnya terbuka di github.com/kelvinzer0/wine.",
-    "inst_cache_p": "Instalasi ulang tidak mengunduh lagi: tarball disimpan di <code>/var/cache/wine-passthrough</code> dan dipakai selama SHA256 cocok. Punya file tarball lokal? <code>sudo bash install.sh --tarball /path/wine-patched.tar.gz</code>."
+    "inst_cache_p": "Instalasi ulang tidak mengunduh lagi: tarball disimpan di <code>/var/cache/wine-passthrough</code> dan dipakai selama SHA256 cocok. Punya file tarball lokal? <code>sudo bash install.sh --tarball /path/wine-patched.tar.gz</code>.",
+    "inst_exe_p": "Mau membuka file .exe langsung dari file manager? Jalankan installer dengan <code>--exe-assoc</code>, dan <code>--link</code> bila ingin perintah <code>wine</code> di PATH."
   },
   "en": {
     "nav_bukti": "Proof",
@@ -157,7 +158,8 @@
     "faq8_p": "For making a bootable USB, Ventoy or <code>dd</code> is indeed enough. Rufus here is only a proof-of-concept: the focus is not Rufus, but the raw device path and SATA/ATA passthrough at the Wine driver layer. What lacks an easy Linux equivalent are hardware service tools: SSD vendor MPTools, firmware flashers, disk recovery, and hardware programmers. Those are what really benefit.",
     "faq9_s": "Will these patches go into official Wine?",
     "faq9_p": "The scopes are deliberately different: official Wine works on user-space, this fork works on device access at the kernel/driver scope (raw disk, SG_IO, USB passthrough). Passthrough requires privilege (root/CAP_SYS_RAWIO) and exposes physical hardware to Windows applications, so it is very unlikely to be accepted upstream as a default. This fork keeps following Wine upstream and rebases for security/compatibility updates; generic parts that deserve it can be submitted separately. The code and history are public at github.com/kelvinzer0/wine.",
-    "inst_cache_p": "Reinstalling does not download again: the tarball is kept in <code>/var/cache/wine-passthrough</code> and reused while its SHA256 matches. Have a local tarball? <code>sudo bash install.sh --tarball /path/wine-patched.tar.gz</code>."
+    "inst_cache_p": "Reinstalling does not download again: the tarball is kept in <code>/var/cache/wine-passthrough</code> and reused while its SHA256 matches. Have a local tarball? <code>sudo bash install.sh --tarball /path/wine-patched.tar.gz</code>.",
+    "inst_exe_p": "Want .exe files to open straight from your file manager? Run the installer with <code>--exe-assoc</code>, and <code>--link</code> if you want a <code>wine</code> command in PATH."
   },
   "ru": {
     "nav_bukti": "Доказательства",
@@ -237,7 +239,8 @@
     "faq8_p": "Для создания загрузочной флешки Ventoy или <code>dd</code> действительно достаточно. Rufus здесь лишь proof-of-concept: главное не Rufus, а путь к сырому устройству и проброс SATA/ATA на уровне драйверов Wine. Просто аналога в Linux нет у сервисных инструментов: заводских MPTool для SSD, прошивальщиков, recovery-утилит и программаторов. Им это действительно помогает.",
     "faq9_s": "Попадут ли эти патчи в официальный Wine?",
     "faq9_p": "Области намеренно разные: официальный Wine работает с user-space, этот форк работает с доступом к устройствам в области ядра/драйверов (сырой диск, SG_IO, проброс USB). Пробросу нужны привилегии (root/CAP_SYS_RAWIO), он открывает физическое оборудование Windows-приложениям, поэтому вряд ли будет принят upstream по умолчанию. Форк продолжает следовать за Wine upstream и перебазируется ради обновлений безопасности/совместимости; достойные общие части можно отправить отдельно. Код и история открыты на github.com/kelvinzer0/wine.",
-    "inst_cache_p": "Повторная установка не скачивает заново: tarball хранится в <code>/var/cache/wine-passthrough</code> и используется, пока совпадает SHA256. Есть локальный tarball? <code>sudo bash install.sh --tarball /path/wine-patched.tar.gz</code>."
+    "inst_cache_p": "Повторная установка не скачивает заново: tarball хранится в <code>/var/cache/wine-passthrough</code> и используется, пока совпадает SHA256. Есть локальный tarball? <code>sudo bash install.sh --tarball /path/wine-patched.tar.gz</code>.",
+    "inst_exe_p": "Хотите открывать .exe прямо из файлового менеджера? Запустите установщик с <code>--exe-assoc</code>, а с <code>--link</code> получите команду <code>wine</code> в PATH."
   },
   "zh": {
     "nav_bukti": "证据",
@@ -317,7 +320,8 @@
     "faq8_p": "如果只是做启动盘，Ventoy 或 <code>dd</code> 确实够用。这里的 Rufus 只是概念验证：重点不是 Rufus，而是 Wine 驱动层的裸设备（raw disk）路径与 SATA/ATA 直通。真正缺少 Linux 简单替代的是硬件维修工具：SSD 厂商 MPTool、固件刷写器、磁盘恢复和硬件编程器。它们才真正受益。",
     "faq9_s": "这些补丁会进入官方 Wine 吗？",
     "faq9_p": "定位是刻意区分的：官方 Wine 做用户空间，本分支做内核/驱动层的设备访问（裸盘、SG_IO、USB 直通）。直通需要特权（root/CAP_SYS_RAWIO），并把物理硬件暴露给 Windows 应用，因此几乎不可能作为默认功能被上游接受。本分支持续跟随 Wine 上游并为其安全/兼容更新而变基；真正通用的部分可以单独提交。代码和历史公开在 github.com/kelvinzer0/wine。",
-    "inst_cache_p": "重新安装不会再次下载：tarball 保存在 <code>/var/cache/wine-passthrough</code>，只要 SHA256 匹配就会复用。有本地 tarball？<code>sudo bash install.sh --tarball /path/wine-patched.tar.gz</code>。"
+    "inst_cache_p": "重新安装不会再次下载：tarball 保存在 <code>/var/cache/wine-passthrough</code>，只要 SHA256 匹配就会复用。有本地 tarball？<code>sudo bash install.sh --tarball /path/wine-patched.tar.gz</code>。",
+    "inst_exe_p": "想让 .exe 直接从文件管理器打开？用 <code>--exe-assoc</code> 运行安装脚本；若想让 <code>wine</code> 命令进入 PATH，再加 <code>--link</code>。"
   },
   "ar": {
     "nav_bukti": "الأدلة",
@@ -397,6 +401,7 @@
     "faq8_p": "لإنشاء USB قابل للإقلاع، يكفي Ventoy أو <code>dd</code> فعلًا. أما Rufus هنا فهو مجرد إثبات مفهوم: التركيز ليس على Rufus، بل على مسار الجهاز الخام (raw disk) وتمرير SATA/ATA على مستوى مشغّل Wine. ما لا يوجد له بديل لينكس سهل هي أدوات صيانة العتاد: أدوات MPTool من مصانع SSD، وأدوات وميض البرنامج الثابت، واستعادة الأقراص، ومبرمجات العتاد. هذه هي التي تستفيد حقًا.",
     "faq9_s": "هل ستدخل هذه الرقع إلى Wine الرسمي؟",
     "faq9_p": "النطاقان مختلفان عمدًا: Wine الرسمي يعمل على مساحة المستخدم، وهذا التفرّع يعمل على الوصول إلى الأجهزة في نطاق النواة/المشغّلات (القرص الخام، SG_IO، تمرير USB). التمرير يحتاج صلاحيات (root/CAP_SYS_RAWIO) ويكشف العتاد الفيزيائي لتطبيقات ويندوز، لذا من غير المرجح قبوله upstream افتراضيًا. يواصل هذا التفرّع متابعة Wine upstream ويُعاد أساسه لتحديثات الأمان/التوافق؛ ويمكن إرسال الأجزاء العامة المستحقة منفصلة. الكود والتاريخ مفتوحان على github.com/kelvinzer0/wine.",
-    "inst_cache_p": "إعادة التثبيت لا تنزّل من جديد: يُحفظ tarball في <code>/var/cache/wine-passthrough</code> ويُعاد استخدامه ما دام SHA256 مطابقًا. لديك tarball محلي؟ <code>sudo bash install.sh --tarball /path/wine-patched.tar.gz</code>."
+    "inst_cache_p": "إعادة التثبيت لا تنزّل من جديد: يُحفظ tarball في <code>/var/cache/wine-passthrough</code> ويُعاد استخدامه ما دام SHA256 مطابقًا. لديك tarball محلي؟ <code>sudo bash install.sh --tarball /path/wine-patched.tar.gz</code>.",
+    "inst_exe_p": "تريد فتح ملفات .exe مباشرة من مدير الملفات؟ شغّل المثبّت مع <code>--exe-assoc</code>، ومع <code>--link</code> إن أردت أمر <code>wine</code> في PATH."
   }
 }
