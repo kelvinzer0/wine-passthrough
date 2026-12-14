@@ -355,9 +355,21 @@
 
     <div class="steps">
       <div class="step"><div class="no">01</div><h3 data-i18n="step1_t">Pasang</h3>
-        <p data-i18n="step1_p">Satu perintah ini mengunduh, memasang, dan merapikan sendiri, termasuk menghapus Wine bawaan distro yang bisa membingungkan (keduanya sama-sama tertulis “12.0-rc2”).</p>
+        <p data-i18n="step1_p">Satu perintah ini mengunduh rilis resmi, memverifikasi SHA256-nya, lalu memasang ke <code>/opt/wine-patched</code>. Wine bawaan distro tidak disentuh, dan symlink sistem hanya dibuat jika kamu minta.</p>
         <div class="cmdbox lightcmd"><button class="copy" data-copy="cmd1">copy</button>
           <pre id="cmd1">curl -fsSL https://kelvinzer0.github.io/wine-passthrough/install.sh | sudo bash</pre></div>
+        <p style="margin-top:18px" data-i18n="inst_alt_t"><b>Ingin memeriksa dulu?</b></p>
+        <p data-i18n="inst_alt_p">Tidak suka menjalankan skrip dari internet sebagai root? Unduh, baca, baru jalankan. Tidak ada paket sistem yang dihapus tanpa izin eksplisit.</p>
+        <div class="cmdbox lightcmd"><button class="copy" data-copy="cmd1b">copy</button>
+          <pre id="cmd1b">curl -fsSLO https://kelvinzer0.github.io/wine-passthrough/install.sh
+less install.sh
+sudo bash install.sh</pre></div>
+        <p style="margin-top:14px" data-i18n="inst_manual_p">Atau ekstrak rilisnya sendiri secara manual:</p>
+        <div class="cmdbox lightcmd"><button class="copy" data-copy="cmd1c">copy</button>
+          <pre id="cmd1c">curl -fLO https://github.com/kelvinzer0/wine/releases/download/wine-passthrough-12.0-rc2.1/wine-patched.tar.gz
+sha256sum wine-patched.tar.gz   # c79d507ec881c72ba3e44bd65829c93629adb54e5ebe3939f24c94c1fe3313c7
+sudo tar -xzf wine-patched.tar.gz -C /
+sudo setcap cap_sys_rawio+eip /opt/wine-patched/bin/wine /opt/wine-patched/bin/wineserver</pre></div>
       </div>
       <div class="step"><div class="no">02</div><h3 data-i18n="step2_t">Izinkan tampilan</h3>
         <p data-i18n="step2_p">Aplikasi berjalan sebagai root, jadi jendelanya perlu izin tampil sekali setiap komputer menyala:</p>
@@ -420,7 +432,7 @@ sudo env DISPLAY=:0 WINEPREFIX=/root/mptool-prefix WINEARCH=win64 \
       <p data-i18n="faq1_p">Tidak, keduanya hanya contoh. Wine resmi fokus di <b>user-space</b> (menjalankan aplikasi Windows). Fork ini membuka wilayah bawahnya: dukungan <b>USB passthrough</b> dan <b>SATA/ATA passthrough</b> di scope <b>kernel/driver</b> Wine (mountmgr.sys, wineusb.sys, ntoskrnl). Aplikasi Windows lain yang membaca/menulis disk atau USB lewat jalur driver yang sama ikut jalan; beberapa tool sistem juga sudah dicoba berjalan di atasnya. Implementasinya sendiri tetap berjalan sebagai driver Wine di Linux (bukan modul kernel Linux), lalu diteruskan ke SG_IO/libusb.</p></details>
 
     <details><summary data-i18n="faq2_s">Kenapa harus pakai sudo / root?</summary>
-      <p data-i18n="faq2_p">Aplikasi seperti MPTool dan Rufus perlu izin khusus untuk berbicara langsung ke hardware disk. Di Linux, izin itu hanya diberikan ke program yang berjalan sebagai root. Karena itu perintahnya memakai <code>sudo</code> dan folder khusus di <code>/root/</code>. Itu normal, asalkan kamu selalu cek drive mana yang dipilih.</p></details>
+      <p data-i18n="faq2_p">Aplikasi seperti MPTool dan Rufus perlu izin khusus untuk berbicara langsung ke hardware disk. Di Linux, izin itu hanya diberikan ke program yang berjalan sebagai root. Karena itu perintahnya memakai <code>sudo</code> dan folder khusus di <code>/root/</code>. Itu normal, asalkan kamu selalu cek drive mana yang dipilih. Bisa tanpa root? Untuk ATA/SCSI passthrough, <code>wine</code> diberi CAP_SYS_RAWIO lewat <code>setcap</code> dan user perlu akses ke block device; USB butuh aturan udev. Jalur yang divalidasi penuh sejauh ini tetap mode root, jadi mode non-root belum dijadikan default.</p></details>
 
     <details><summary data-i18n="faq3_s">Di komputer saya kok wine-nya ada dua?</summary>
       <p data-i18n="faq3_p">Beberapa distro menyertakan Wine bawaannya sendiri, dan versi Wine distro dan Wine Passthrough sama-sama
@@ -435,6 +447,12 @@ sudo env DISPLAY=:0 WINEPREFIX=/root/mptool-prefix WINEARCH=win64 \
 
     <details><summary data-i18n="faq6_s">Komputer saya bisa pakai ini? Biayanya?</summary>
       <p data-i18n="faq6_p">Bisa di Linux 64-bit dengan akses root (teruji di Arch Linux). Gratis dan terbuka. File MPTool-nya sendiri tetap pakai yang resmi dari pabrik SSD kamu. Halaman ini hanya membuat Wine-nya mampu menjalankannya di Linux.</p></details>
+
+    <details><summary data-i18n="faq8_s">Kenapa tidak pakai Ventoy atau dd saja?</summary>
+      <p data-i18n="faq8_p">Untuk sekadar membuat USB bootable, Ventoy atau <code>dd</code> memang cukup. Rufus di sini hanya proof-of-concept: yang jadi fokus bukan Rufus-nya, tapi jalur device mentah (raw disk) dan SATA/ATA passthrough di lapisan driver Wine. Yang tidak punya padanan Linux mudah justru alat servis hardware: MPTool pabrikan SSD, firmware flasher, disk recovery, dan programmer hardware. Aplikasi seperti itu yang benar-benar terbantu.</p></details>
+
+    <details><summary data-i18n="faq9_s">Apakah patch ini akan masuk ke Wine resmi?</summary>
+      <p data-i18n="faq9_p">Scope-nya sengaja dibedakan: Wine resmi menggarap user-space, fork ini menggarap akses device di scope kernel/driver (raw disk, SG_IO, USB passthrough). Passthrough butuh hak istimewa (root/CAP_SYS_RAWIO) dan membuka hardware fisik ke aplikasi Windows, jadi kemungkinan besar tidak diterima upstream sebagai default. Fork ini tetap mengikuti Wine upstream dan di-rebase untuk pembaruan keamanan/kompatibilitas; bagian generik yang layak bisa diajukan terpisah. Kode dan riwayatnya terbuka di github.com/kelvinzer0/wine.</p></details>
 
     <details class="tech"><summary><i class="fa-solid fa-chevron-right faic"></i><span data-i18n="faq7_s">detail teknis (untuk developer)</span></summary>
       <p data-i18n="faq7_p">Inti patch-nya: <code>IOCTL_ATA_PASS_THROUGH(_DIRECT)</code> dan <code>IOCTL_SCSI_PASS_THROUGH(_DIRECT)</code> diteruskan ke SG_IO Linux; mountmgr membaca layout MBR/GPT asli dan mendukung CREATE/DELETE/SET_LAYOUT; setupapi menyintesis topologi USB (hub → <code>&amp;MI_00</code> → <code>USBSTOR\DISK…</code>) seperti Windows; DLL fmifs baru mendelegasikan FormatEx ke mkfs host; disk whole tanpa partisi tetap mendapat nomor PhysicalDrive. Tidak ada serial/alamat device spesifik yang tertanam di kode. Semuanya dibaca dari hardware mesin pemakai.</p></details>
