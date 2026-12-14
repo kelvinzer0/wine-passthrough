@@ -370,6 +370,7 @@ sudo bash install.sh</pre></div>
 sha256sum wine-patched.tar.gz   # c79d507ec881c72ba3e44bd65829c93629adb54e5ebe3939f24c94c1fe3313c7
 sudo tar -xzf wine-patched.tar.gz -C /
 sudo setcap cap_sys_rawio+eip "$(readlink -f /opt/wine-patched/bin/wine)"</pre></div>
+        <p style="margin-top:12px" data-i18n="inst_cache_p">Instalasi ulang tidak mengunduh lagi: tarball disimpan di <code>/var/cache/wine-passthrough</code> dan dipakai selama SHA256 cocok. Punya file tarball lokal? <code>sudo bash install.sh --tarball /path/wine-patched.tar.gz</code>.</p>
       </div>
       <div class="step"><div class="no">02</div><h3 data-i18n="step2_t">Izinkan tampilan</h3>
         <p data-i18n="step2_p">Aplikasi berjalan sebagai root, jadi jendelanya perlu izin tampil sekali setiap komputer menyala:</p>

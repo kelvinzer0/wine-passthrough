@@ -9,6 +9,11 @@
 # Opsi:
 #   --remove-distro-wine   hapus paket wine bawaan distro (default: TIDAK dihapus)
 #   --link                 buat symlink /usr/local/bin/wine{,server} (default: tidak)
+#   --tarball <file>       pakai tarball lokal (unduhan dilewati bila SHA256 cocok)
+#   --no-cache             paksa unduh ulang, abaikan cache
+#
+# Instalasi ulang memakai cache /var/cache/wine-passthrough bila SHA256 cocok,
+# sehingga tarball 152 MB tidak perlu diunduh berkali-kali.
 #
 # Skrip ini hanya: mengunduh rilis resmi, memverifikasi SHA256, mengekstrak ke
 # /opt/wine-patched, memberi CAP_SYS_RAWIO, dan (opsional) membuat symlink.
@@ -16,6 +21,7 @@ set -euo pipefail
 
 URL="https://github.com/kelvinzer0/wine/releases/download/wine-passthrough-12.0-rc2.1/wine-patched.tar.gz"
 SHA256="c79d507ec881c72ba3e44bd65829c93629adb54e5ebe3939f24c94c1fe3313c7"
+CACHE="${WINE_PASSTHROUGH_CACHE:-/var/cache/wine-passthrough/wine-patched.tar.gz}"
 
 if [ "$(id -u)" -ne 0 ]; then
     echo "error: harus dijalankan sebagai root (sudo bash install.sh)" >&2
@@ -24,12 +30,21 @@ fi
 
 REMOVE_DISTRO_WINE=0
 LINK=0
-for arg in "$@"; do
-    case "$arg" in
+NO_CACHE=0
+TARBALL=""
+while [ $# -gt 0 ]; do
+    case "$1" in
         --remove-distro-wine) REMOVE_DISTRO_WINE=1 ;;
         --link) LINK=1 ;;
-        *) echo "error: opsi tidak dikenal: $arg" >&2; exit 1 ;;
+        --no-cache) NO_CACHE=1 ;;
+        --tarball)
+            shift
+            if [ -z "${1:-}" ]; then echo "error: --tarball butuh path file" >&2; exit 1; fi
+            TARBALL="$1"
+            ;;
+        *) echo "error: opsi tidak dikenal: $1" >&2; exit 1 ;;
     esac
+    shift
 done
 
 # Distro Wine and this build report the same version string (12.0-rc2),
@@ -51,14 +66,41 @@ fi
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
-echo "==> Mengunduh $URL"
-curl --proto '=https' --tlsv1.2 -fL "$URL" -o "$tmp/wine-patched.tar.gz"
+# Pilih sumber tarball: --tarball > cache (kecuali --no-cache). Lewati unduhan
+# hanya jika SHA256-nya benar-benar cocok dengan rilis ini.
+SRC=""
+if [ -n "$TARBALL" ]; then
+    if [ ! -f "$TARBALL" ]; then echo "error: file tidak ditemukan: $TARBALL" >&2; exit 1; fi
+    SRC="$TARBALL"
+elif [ "$NO_CACHE" -eq 0 ] && [ -f "$CACHE" ]; then
+    SRC="$CACHE"
+fi
 
-echo "==> Memeriksa SHA256 unduhan"
-echo "$SHA256  $tmp/wine-patched.tar.gz" | sha256sum -c -
+if [ -n "$SRC" ] && echo "$SHA256  $SRC" | sha256sum -c - >/dev/null 2>&1; then
+    echo "==> Memakai tarball yang sudah ada: $SRC"
+    echo "    SHA256 cocok, unduhan dilewati."
+else
+    if [ -n "$SRC" ]; then
+        echo "peringatan: $SRC ada tetapi SHA256 tidak cocok. Mengunduh ulang."
+    fi
+    echo "==> Mengunduh $URL"
+    curl --proto '=https' --tlsv1.2 -fL "$URL" -o "$tmp/wine-patched.tar.gz"
+
+    echo "==> Memeriksa SHA256 unduhan"
+    echo "$SHA256  $tmp/wine-patched.tar.gz" | sha256sum -c -
+
+    if [ "$NO_CACHE" -eq 0 ]; then
+        mkdir -p "$(dirname "$CACHE")"
+        mv "$tmp/wine-patched.tar.gz" "$CACHE"
+        SRC="$CACHE"
+        echo "==> Tersimpan di cache: $CACHE"
+    else
+        SRC="$tmp/wine-patched.tar.gz"
+    fi
+fi
 
 echo "==> Memasang ke /opt/wine-patched (terisolasi, tidak menyentuh /usr/bin/wine)"
-tar -xzf "$tmp/wine-patched.tar.gz" -C /
+tar -xzf "$SRC" -C /
 
 echo "==> CAP_SYS_RAWIO untuk SG_IO pass-through"
 # Resolve symlinks: setcap only accepts regular files. Wine's bin/ entries
