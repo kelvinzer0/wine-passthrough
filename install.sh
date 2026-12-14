@@ -153,14 +153,34 @@ if [ "$EXE_ASSOC" -eq 1 ]; then
     cat > /usr/local/bin/wine-passthrough <<'WRAPPER'
 #!/usr/bin/env bash
 # Launcher Wine Passthrough untuk file manager.
-# Menjalankan aplikasi Windows sebagai root bila sudo tanpa password tersedia
-# (dibutuhkan tool hardware: raw disk / SATA-ATA passthrough), jika tidak
-# sebagai user biasa dengan CAP_SYS_RAWIO dari setcap.
+# WINEPREFIX dipilih dari /etc/wine-passthrough/prefixes.conf berdasarkan nama
+# .exe (kecuali sudah diset di environment). WINEARCH default win64.
+# Menjalankan sebagai root bila sudo tanpa password tersedia (dibutuhkan tool
+# hardware: raw disk / SATA-ATA passthrough), jika tidak sebagai user biasa.
 WINE=/opt/wine-patched/bin/wine
+CONF=/etc/wine-passthrough/prefixes.conf
+
+resolve_prefix() {
+    local exe="${1,,}" pat pfx def=""
+    [ -r "$CONF" ] || { echo "/root/.wine"; return; }
+    while IFS='=' read -r pat pfx; do
+        pat="${pat%%#*}"; pat="${pat//[[:space:]]/}"
+        pfx="${pfx//[[:space:]]/}"
+        [ -z "$pat" ] && continue
+        if [ "$pat" = "default" ]; then def="$pfx"; continue; fi
+        case "$exe" in ${pat,,}) echo "$pfx"; return ;; esac
+    done < "$CONF"
+    echo "${def:-/root/.wine}"
+}
+
+exe=$(basename -- "${1:-}")
+export WINEPREFIX="${WINEPREFIX:-$(resolve_prefix "$exe")}"
+export WINEARCH="${WINEARCH:-win64}"
+
 if [ "$(id -u)" -eq 0 ]; then exec "$WINE" "$@"; fi
 if sudo -n true 2>/dev/null; then
-    envargs=()
-    for v in WINEPREFIX DISPLAY WAYLAND_DISPLAY XAUTHORITY; do
+    envargs=(WINEPREFIX="$WINEPREFIX" WINEARCH="$WINEARCH")
+    for v in DISPLAY WAYLAND_DISPLAY XAUTHORITY; do
         val="${!v:-}"
         [ -n "$val" ] && envargs+=("$v=$val")
     done
@@ -169,6 +189,16 @@ fi
 exec "$WINE" "$@"
 WRAPPER
     chmod 755 /usr/local/bin/wine-passthrough
+
+    mkdir -p /etc/wine-passthrough
+    if [ ! -f /etc/wine-passthrough/prefixes.conf ]; then
+        {
+            echo "# Pola nama file .exe (glob, tidak peka huruf besar/kecil) = WINEPREFIX"
+            [ -d /root/rufus-prefix ]  && echo "rufus*.exe=/root/rufus-prefix"
+            [ -d /root/mptool-prefix ] && echo "*mptool*.exe=/root/mptool-prefix"
+            echo "default=/root/.wine"
+        } > /etc/wine-passthrough/prefixes.conf
+    fi
 
     cat > /usr/share/applications/wine-passthrough.desktop <<'EOF'
 [Desktop Entry]
@@ -188,7 +218,7 @@ EOF
         fi
     done
     echo "    desktop: wine-passthrough.desktop terpasang untuk file manager"
-    echo "    catatan: WINEPREFIX default ~/.wine; set WINEPREFIX bila ingin prefix lain."
+    echo "    catatan: prefix dipilih dari /etc/wine-passthrough/prefixes.conf (default /root/.wine)."
 else
     if [ -e /proc/sys/fs/binfmt_misc/DOSWin ] && \
        grep -q 'interpreter /usr/bin/wine$' /proc/sys/fs/binfmt_misc/DOSWin 2>/dev/null; then
