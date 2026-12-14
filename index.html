@@ -137,6 +137,35 @@
   .srcrow a span{display:block;color:var(--muted-d);font-weight:400;font-size:13px;margin-top:5px;
     font-family:var(--mono);word-break:break-all}
   .srcrow a:hover{background:var(--ink3)}
+
+  /* language dropdown */
+  .langwrap{position:relative}
+  .langbtn{background:transparent;border:1px solid #33525c;color:#d7e5e8;padding:10px 14px;
+    font:600 14.5px var(--sans);cursor:pointer;display:inline-flex;gap:8px;align-items:center;line-height:1}
+  .langbtn:hover{border-color:var(--teal);color:#fff}
+  .langchev{font-size:10px;opacity:.7}
+  .langmenu{position:absolute;top:calc(100% + 8px);right:0;background:var(--ink2);
+    border:1px solid var(--line-d);min-width:200px;z-index:30;padding:6px}
+  .langmenu button{display:block;width:100%;text-align:left;background:none;border:0;color:#d7e5e8;
+    padding:10px 12px;font:500 15px var(--sans);cursor:pointer}
+  .langmenu button:hover{background:var(--ink3);color:#fff}
+  .langmenu button.active{color:var(--teall)}
+  /* RTL (Arabic) adjustments */
+  [dir="rtl"] .langmenu{right:auto;left:0}
+  [dir="rtl"] .langmenu button{text-align:right}
+  [dir="rtl"] .cmdbox pre{border-left:0;border-right:3px solid var(--teal);padding:16px 18px 16px 100px}
+  [dir="rtl"] .cmdbox.lightcmd pre{border-left:0;border-right:3px solid var(--teal);padding:14px 16px 14px 84px}
+  [dir="rtl"] .cmdbox .copy{right:auto;left:12px}
+  [dir="rtl"] .danger{border-left:1px solid var(--line);border-right:4px solid var(--org)}
+  [dir="rtl"] .numcards .nc{border-right:0;border-left:1px solid var(--line-d)}
+  [dir="rtl"] .numcards .nc:last-child{border-left:0}
+  [dir="rtl"] .step{border-right:0;border-left:1px solid var(--line)}
+  [dir="rtl"] .step:last-child{border-left:0}
+  [dir="rtl"] .twocol .col{border-right:0;border-left:1px solid var(--line)}
+  [dir="rtl"] .twocol .col:last-child{border-left:0}
+  [dir="rtl"] .srcrow a{border-right:0;border-left:1px solid var(--line-d)}
+  [dir="rtl"] .srcrow a:last-child{border-left:0}
+  [dir="rtl"] .faic{margin-right:0;margin-left:10px}
   @media (max-width:760px){
     nav .links{gap:14px;font-size:14px}
     .numcards .nc,.step,.twocol .col{border-right:0;border-bottom:1px solid var(--line-d)}
@@ -150,15 +179,25 @@
   <header><div class="wrap"><nav>
     <a class="brand" href="#">Wine&nbsp;Passthrough</a>
     <div class="links">
-      <a href="#bukti">Bukti</a><a href="#install">Install</a><a href="#cara">Cara Pakai</a><a href="#faq">Tanya Jawab</a>
+      <a href="#bukti" data-i18n="nav_bukti">Bukti</a><a href="#install" data-i18n="nav_install">Install</a><a href="#cara" data-i18n="nav_cara">Cara Pakai</a><a href="#faq" data-i18n="nav_faq">Tanya Jawab</a>
+      <div class="langwrap">
+        <button id="langBtn" class="langbtn" aria-haspopup="true" aria-expanded="false"><i class="fa-solid fa-language"></i><span id="langLabel">ID</span><i class="fa-solid fa-chevron-down langchev"></i></button>
+        <div id="langMenu" class="langmenu" hidden>
+          <button data-lang="id">Indonesia</button>
+          <button data-lang="en">English</button>
+          <button data-lang="ru">Русский</button>
+          <button data-lang="zh">中文（简体）</button>
+          <button data-lang="ar">العربية</button>
+        </div>
+      </div>
       <a class="ghbtn" href="https://github.com/kelvinzer0/wine">GitHub</a>
     </div>
   </nav></div></header>
 
   <div class="wrap">
-    <p class="eyebrow">USB &amp; SATA passthrough · scope kernel Wine</p>
-    <h1>USB &amp; SATA passthrough,<br>di lapisan driver Wine.</h1>
-    <p class="lead">Wine resmi fokus di <b>user-space</b> — menjalankan aplikasi Windows. Fork ini membuka
+    <p class="eyebrow" data-i18n="hero_eyebrow">USB &amp; SATA passthrough · scope kernel Wine</p>
+    <h1 data-i18n="hero_h1">USB &amp; SATA passthrough,<br>di lapisan driver Wine.</h1>
+    <p class="lead" data-i18n="hero_lead">Wine resmi fokus di <b>user-space</b> — menjalankan aplikasi Windows. Fork ini membuka
        wilayah bawahnya: dukungan <b>USB passthrough</b> dan <b>SATA/ATA passthrough</b> di scope
        <b>kernel/driver</b> Wine, diteruskan langsung ke hardware Linux. Aplikasi apa pun yang butuh
        ngobrol langsung ke disk dan USB bisa jalan di sini. Rufus dan MPTool SSD? Itu baru contohnya.</p>
@@ -167,40 +206,40 @@
       <button class="copy" data-copy="cmd0">copy</button>
       <pre id="cmd0"><span class="prompt">$</span> curl -fsSL https://kelvinzer0.github.io/wine-passthrough/install.sh | sudo bash</pre>
     </div>
-    <p class="note">↑ satu perintah itu saja untuk memasang · gratis · Linux 64-bit (root/sudo)</p>
+    <p class="note" data-i18n="hero_note">↑ satu perintah itu saja untuk memasang · gratis · Linux 64-bit (root/sudo)</p>
 
     <div class="btnrow">
-      <a class="btn teal" href="https://github.com/kelvinzer0/wine/releases/download/wine-passthrough-12.0-rc2.1/wine-patched.tar.gz">Unduh Wine Passthrough</a>
-      <a class="btn ghost" href="https://github.com/kelvinzer0/wine">Kode sumber</a>
+      <a class="btn teal" href="https://github.com/kelvinzer0/wine/releases/download/wine-passthrough-12.0-rc2.1/wine-patched.tar.gz" data-i18n="hero_btn_dl">Unduh Wine Passthrough</a>
+      <a class="btn ghost" href="https://github.com/kelvinzer0/wine" data-i18n="hero_btn_src">Kode sumber</a>
     </div>
 
     <div class="heroshot">
       <img src="assets/rufus-gui.png" alt="Rufus di Linux: USB Lexar terdeteksi sebagai satu device, status READY">
-      <p class="cap">Contoh — Rufus di Linux: USB terdeteksi <b>satu device yang benar</b>, status <b>READY</b>. Persis seperti di Windows.</p>
+      <p class="cap" data-i18n="hero_cap">Contoh — Rufus di Linux: USB terdeteksi <b>satu device yang benar</b>, status <b>READY</b>. Persis seperti di Windows.</p>
     </div>
   </div>
 </div>
 
 <section class="dark dots" id="bukti" style="padding-top:64px">
   <div class="wrap">
-    <p class="eyebrow">Contoh pemakaian</p>
-    <h2>Rufus &amp; MPTool itu contohnya.</h2>
-    <p class="sub">Yang utama adalah lapisan bawahnya — USB passthrough dan SATA passthrough di driver Wine.
+    <p class="eyebrow" data-i18n="proof_eyebrow">Contoh pemakaian</p>
+    <h2 data-i18n="proof_h2">Rufus &amp; MPTool itu contohnya.</h2>
+    <p class="sub" data-i18n="proof_sub">Yang utama adalah lapisan bawahnya — USB passthrough dan SATA passthrough di driver Wine.
        Dua aplikasi ini contoh yang paling kelihatan, dengan tangkapan layar asli dari mesin yang sama.
        Aplikasi lain yang memakai jalur disk/USB yang sama ikut terbantu.</p>
 
     <div class="numcards">
-      <div class="nc"><div class="no">01</div><h3>USB passthrough</h3>
-        <p>Di lapisan driver (<span style="font-family:var(--mono)">wineusb.sys</span> + pohon device USB ala Windows), aplikasi melihat dan membuka USB storage persis seperti di Windows. <b>Contoh terbukti:</b> Rufus menyelesaikan flash FreeDOS dari nol — partisi dibuat, diformat, file disalin — dan hasilnya terverifikasi dari host.</p></div>
-      <div class="nc"><div class="no">02</div><h3>SATA/ATA passthrough</h3>
-        <p>Perintah ATA/SCSI dari aplikasi diteruskan ke SG_IO Linux di lapisan driver (<span style="font-family:var(--mono)">mountmgr.sys</span>). <b>Contoh terbukti:</b> MPTool resmi pabrik memindai SSD SM2259 — termasuk drive kosong tanpa partisi yang biasanya tidak terlihat tool lain.</p></div>
-      <div class="nc"><div class="no">03</div><h3>Scope kernel, bukan tempelan</h3>
-        <p>Driver Wine sekarang menjawab IOCTL perangkat sungguhan — layout MBR/GPT asli, rescan sinkron, nomor PhysicalDrive untuk disk raw — bukan jawaban stub. Flash produksi lewat MPTool selesai penuh (<span style="font-family:var(--mono)">GoldISP.bin</span> tersimpan, SSD boot normal). Di situlah bedanya dengan Wine resmi.</p></div>
+      <div class="nc"><div class="no">01</div><h3 data-i18n="proof_c1t">USB passthrough</h3>
+        <p data-i18n="proof_c1p">Di lapisan driver (<span style="font-family:var(--mono)">wineusb.sys</span> + pohon device USB ala Windows), aplikasi melihat dan membuka USB storage persis seperti di Windows. <b>Contoh terbukti:</b> Rufus menyelesaikan flash FreeDOS dari nol — partisi dibuat, diformat, file disalin — dan hasilnya terverifikasi dari host.</p></div>
+      <div class="nc"><div class="no">02</div><h3 data-i18n="proof_c2t">SATA/ATA passthrough</h3>
+        <p data-i18n="proof_c2p">Perintah ATA/SCSI dari aplikasi diteruskan ke SG_IO Linux di lapisan driver (<span style="font-family:var(--mono)">mountmgr.sys</span>). <b>Contoh terbukti:</b> MPTool resmi pabrik memindai SSD SM2259 — termasuk drive kosong tanpa partisi yang biasanya tidak terlihat tool lain.</p></div>
+      <div class="nc"><div class="no">03</div><h3 data-i18n="proof_c3t">Scope kernel, bukan tempelan</h3>
+        <p data-i18n="proof_c3p">Driver Wine sekarang menjawab IOCTL perangkat sungguhan — layout MBR/GPT asli, rescan sinkron, nomor PhysicalDrive untuk disk raw — bukan jawaban stub. Flash produksi lewat MPTool selesai penuh (<span style="font-family:var(--mono)">GoldISP.bin</span> tersimpan, SSD boot normal). Di situlah bedanya dengan Wine resmi.</p></div>
     </div>
 
     <div class="shotpanel">
       <img src="assets/mptool-gui.png" alt="MPTool resmi SMI di Linux: SSD terdeteksi Ready, kapasitas 114473 MB">
-      <p class="cap">Contoh — MPTool resmi (SMI Mass Production Tool untuk SM2259XT) di Linux: SSD terdeteksi
+      <p class="cap" data-i18n="proof_cap">Contoh — MPTool resmi (SMI Mass Production Tool untuk SM2259XT) di Linux: SSD terdeteksi
          <b>Ready</b> — kapasitas <b>114473 MB</b>, serial <code>AA000000000000001177</code>, chip flash
          <code>Micron MT29F512G08EBLDE (B37R)</code>, firmware <code>ISP2259.bin</code> sudah terisi.
          Kolom serial terlihat terpotong karena jendela aplikasinya sedang sempit.</p>
@@ -210,27 +249,27 @@
 
 <section class="light" id="install">
   <div class="wrap">
-    <p class="eyebrow">Install</p>
-    <h2>Tiga langkah, selesai.</h2>
-    <p class="sub">Butuh komputer Linux 64-bit dengan akses root/sudo. Perintah di bawah bisa langsung di-copy.</p>
+    <p class="eyebrow" data-i18n="inst_eyebrow">Install</p>
+    <h2 data-i18n="inst_h2">Tiga langkah, selesai.</h2>
+    <p class="sub" data-i18n="inst_sub">Butuh komputer Linux 64-bit dengan akses root/sudo. Perintah di bawah bisa langsung di-copy.</p>
 
     <div class="steps">
-      <div class="step"><div class="no">01</div><h3>Pasang</h3>
-        <p>Satu perintah ini mengunduh, memasang, dan merapikan sendiri — termasuk menghapus Wine bawaan distro yang bisa membingungkan (keduanya sama-sama tertulis “12.0-rc2”).</p>
+      <div class="step"><div class="no">01</div><h3 data-i18n="step1_t">Pasang</h3>
+        <p data-i18n="step1_p">Satu perintah ini mengunduh, memasang, dan merapikan sendiri — termasuk menghapus Wine bawaan distro yang bisa membingungkan (keduanya sama-sama tertulis “12.0-rc2”).</p>
         <div class="cmdbox lightcmd"><button class="copy" data-copy="cmd1">copy</button>
           <pre id="cmd1">curl -fsSL https://kelvinzer0.github.io/wine-passthrough/install.sh | sudo bash</pre></div>
       </div>
-      <div class="step"><div class="no">02</div><h3>Izinkan tampilan</h3>
-        <p>Aplikasi berjalan sebagai root, jadi jendelanya perlu izin tampil sekali setiap komputer menyala:</p>
+      <div class="step"><div class="no">02</div><h3 data-i18n="step2_t">Izinkan tampilan</h3>
+        <p data-i18n="step2_p">Aplikasi berjalan sebagai root, jadi jendelanya perlu izin tampil sekali setiap komputer menyala:</p>
         <div class="cmdbox lightcmd"><button class="copy" data-copy="cmd2">copy</button>
           <pre id="cmd2">xhost +SI:localuser:root</pre></div>
       </div>
-      <div class="step"><div class="no">03</div><h3>Jalankan</h3>
-        <p>Contoh Rufus — ganti path ke file Rufus kamu:</p>
+      <div class="step"><div class="no">03</div><h3 data-i18n="step3_t">Jalankan</h3>
+        <p data-i18n="step3_intro1">Contoh Rufus — ganti path ke file Rufus kamu:</p>
         <div class="cmdbox lightcmd"><button class="copy" data-copy="cmd3">copy</button>
           <pre id="cmd3">sudo env DISPLAY=:0 WINEPREFIX=/root/rufus-prefix WINEARCH=win64 \
   /opt/wine-patched/bin/wine /path/ke/rufus.exe</pre></div>
-        <p style="margin-top:16px">Contoh MPTool SSD — dari dalam folder MPTool-nya:</p>
+        <p style="margin-top:16px" data-i18n="step3_intro2">Contoh MPTool SSD — dari dalam folder MPTool-nya:</p>
         <div class="cmdbox lightcmd"><button class="copy" data-copy="cmd4">copy</button>
           <pre id="cmd4">cd /path/ke/folder-MPTool-kamu
 sudo env DISPLAY=:0 WINEPREFIX=/root/mptool-prefix WINEARCH=win64 \
@@ -239,8 +278,8 @@ sudo env DISPLAY=:0 WINEPREFIX=/root/mptool-prefix WINEARCH=win64 \
     </div>
 
     <div class="danger">
-      <b><i class="fa-solid fa-triangle-exclamation faic"></i>Jangan sampai salah pilih disk!</b>
-      <p>Selalu cek <b>nama dan serial drive</b> sebelum klik START/produksi, dan pilih <b>hanya</b> USB/SSD target yang memang mau diubah.
+      <b><i class="fa-solid fa-triangle-exclamation faic"></i><span data-i18n="danger_t">Jangan sampai salah pilih disk!</span></b>
+      <p data-i18n="danger_p">Selalu cek <b>nama dan serial drive</b> sebelum klik START/produksi, dan pilih <b>hanya</b> USB/SSD target yang memang mau diubah.
          Nomor urut drive bisa berubah antar-run — nama dan serial tidak. Jangan pernah memilih disk sistem yang berisi Linux kamu.</p>
     </div>
   </div>
@@ -248,26 +287,26 @@ sudo env DISPLAY=:0 WINEPREFIX=/root/mptool-prefix WINEARCH=win64 \
 
 <section class="light alt" id="cara" style="padding-top:0">
   <div class="wrap">
-    <p class="eyebrow">Cara pakai</p>
-    <h2>Pelan-pelan, langkah demi langkah.</h2>
-    <p class="sub">Dua contoh pemakaian yang paling sering diminta. Pola perintahnya sama untuk aplikasi sejenis lainnya.</p>
+    <p class="eyebrow" data-i18n="cara_eyebrow">Cara pakai</p>
+    <h2 data-i18n="cara_h2">Pelan-pelan, langkah demi langkah.</h2>
+    <p class="sub" data-i18n="cara_sub">Dua contoh pemakaian yang paling sering diminta. Pola perintahnya sama untuk aplikasi sejenis lainnya.</p>
 
     <div class="twocol">
-      <div class="col"><h3><i class="fa-brands fa-usb faic"></i>Contoh: bikin USB bootable (Rufus)</h3>
+      <div class="col"><h3><i class="fa-brands fa-usb faic"></i><span data-i18n="cara_r_t">Contoh: bikin USB bootable (Rufus)</span></h3>
         <ol>
-          <li>Colok flashdisk-nya. <b>Isinya akan terhapus semua</b> — backup dulu bila perlu.</li>
-          <li>Jalankan Rufus dengan perintah Langkah 03 di atas.</li>
-          <li>Di bagian <b>Device</b>, pastikan flashdisk kamu yang terpilih <span style="color:var(--mute)">(cek labelnya, contoh: PRET)</span>.</li>
-          <li>Klik <b>SELECT</b>, pilih file ISO yang mau dipakai.</li>
-          <li>Klik <b>START</b> → <b>OK</b>. Tunggu sampai selesai.</li>
-          <li>Cabut flashdisk-nya. Selesai — sama seperti hasil Rufus di Windows.</li>
+          <li data-i18n="cara_r_1">Colok flashdisk-nya. <b>Isinya akan terhapus semua</b> — backup dulu bila perlu.</li>
+          <li data-i18n="cara_r_2">Jalankan Rufus dengan perintah Langkah 03 di atas.</li>
+          <li data-i18n="cara_r_3">Di bagian <b>Device</b>, pastikan flashdisk kamu yang terpilih <span style="color:var(--mute)">(cek labelnya, contoh: PRET)</span>.</li>
+          <li data-i18n="cara_r_4">Klik <b>SELECT</b>, pilih file ISO yang mau dipakai.</li>
+          <li data-i18n="cara_r_5">Klik <b>START</b> → <b>OK</b>. Tunggu sampai selesai.</li>
+          <li data-i18n="cara_r_6">Cabut flashdisk-nya. Selesai — sama seperti hasil Rufus di Windows.</li>
         </ol></div>
-      <div class="col"><h3><i class="fa-solid fa-hard-drive faic"></i>Contoh: flash SSD (MPTool resmi)</h3>
+      <div class="col"><h3><i class="fa-solid fa-hard-drive faic"></i><span data-i18n="cara_m_t">Contoh: flash SSD (MPTool resmi)</span></h3>
         <ol>
-          <li>Pasang SSD target-nya, jalankan MPTool dari foldernya (Langkah 03).</li>
-          <li>Tunggu scan selesai. Pastikan <b>SSD target</b> yang terpilih — cek dari <b>serial number-nya</b>, bukan nomor urut port.</li>
-          <li>Ikuti alur tombol produksi di MPTool sesuai panduan pabrik SSD kamu.</li>
-          <li>Sesudah selesai, bukti hasil tersimpan di folder <span style="font-family:var(--mono)">Log file</span> milik MPTool. Lepas SSD-nya dengan aman.</li>
+          <li data-i18n="cara_m_1">Pasang SSD target-nya, jalankan MPTool dari foldernya (Langkah 03).</li>
+          <li data-i18n="cara_m_2">Tunggu scan selesai. Pastikan <b>SSD target</b> yang terpilih — cek dari <b>serial number-nya</b>, bukan nomor urut port.</li>
+          <li data-i18n="cara_m_3">Ikuti alur tombol produksi di MPTool sesuai panduan pabrik SSD kamu.</li>
+          <li data-i18n="cara_m_4">Sesudah selesai, bukti hasil tersimpan di folder <span style="font-family:var(--mono)">Log file</span> milik MPTool. Lepas SSD-nya dengan aman.</li>
         </ol></div>
     </div>
   </div>
@@ -275,44 +314,44 @@ sudo env DISPLAY=:0 WINEPREFIX=/root/mptool-prefix WINEARCH=win64 \
 
 <section class="light" id="faq" style="padding-top:0">
   <div class="wrap">
-    <p class="eyebrow">Tanya jawab</p>
-    <h2 style="margin-bottom:26px">Yang sering ditanyakan.</h2>
+    <p class="eyebrow" data-i18n="faq_eyebrow">Tanya jawab</p>
+    <h2 style="margin-bottom:26px" data-i18n="faq_h2">Yang sering ditanyakan.</h2>
 
-    <details><summary>Rufus dan MPTool saja yang bisa dipakai?</summary>
-      <p>Tidak — keduanya hanya contoh. Wine resmi fokus di <b>user-space</b> (menjalankan aplikasi Windows).
+    <details><summary data-i18n="faq1_s">Rufus dan MPTool saja yang bisa dipakai?</summary>
+      <p data-i18n="faq1_p">Tidak — keduanya hanya contoh. Wine resmi fokus di <b>user-space</b> (menjalankan aplikasi Windows).
          Fork ini membuka wilayah bawahnya: dukungan <b>USB passthrough</b> dan <b>SATA/ATA passthrough</b>
          di scope <b>kernel/driver</b> Wine (mountmgr.sys, wineusb.sys, ntoskrnl). Aplikasi Windows lain yang
          membaca/menulis disk atau USB lewat jalur driver yang sama ikut jalan — beberapa tool sistem juga
          sudah dicoba berjalan di atasnya. Implementasinya sendiri tetap berjalan sebagai driver Wine di Linux
          (bukan modul kernel Linux), lalu diteruskan ke SG_IO/libusb.</p></details>
 
-    <details><summary>Kenapa harus pakai sudo / root?</summary>
-      <p>Aplikasi seperti MPTool dan Rufus perlu izin khusus untuk berbicara langsung ke hardware disk.
+    <details><summary data-i18n="faq2_s">Kenapa harus pakai sudo / root?</summary>
+      <p data-i18n="faq2_p">Aplikasi seperti MPTool dan Rufus perlu izin khusus untuk berbicara langsung ke hardware disk.
          Di Linux, izin itu hanya diberikan ke program yang berjalan sebagai root. Karena itu perintahnya memakai
          <code>sudo</code> dan folder khusus di <code>/root/</code> — itu normal, asalkan kamu selalu cek drive mana yang dipilih.</p></details>
 
-    <details><summary>Di komputer saya kok wine-nya ada dua?</summary>
-      <p>Beberapa distro menyertakan Wine bawaannya sendiri, dan versi Wine distro dan Wine Passthrough sama-sama
+    <details><summary data-i18n="faq3_s">Di komputer saya kok wine-nya ada dua?</summary>
+      <p data-i18n="faq3_p">Beberapa distro menyertakan Wine bawaannya sendiri, dan versi Wine distro dan Wine Passthrough sama-sama
          tertulis “12.0-rc2” sehingga membingungkan. Installer di halaman ini menghapus Wine distro dan memasang
          hanya Wine Passthrough, jadi <code>wine</code> sekarang selalu yang benar.</p></details>
 
-    <details><summary>Drive saya tidak muncul di daftar, bagaimana?</summary>
-      <p>Cabut lalu colok ulang drive-nya, tunggu beberapa detik, tutup dan jalankan ulang aplikasinya.
+    <details><summary data-i18n="faq4_s">Drive saya tidak muncul di daftar, bagaimana?</summary>
+      <p data-i18n="faq4_p">Cabut lalu colok ulang drive-nya, tunggu beberapa detik, tutup dan jalankan ulang aplikasinya.
          Pastikan yang dijalankan perintah Langkah 03 dengan <code>/opt/wine-patched/bin/wine</code> —
          bukan <code>wine</code> polos dari folder lain.</p></details>
 
-    <details><summary>Apakah ini aman untuk disk sistem saya?</summary>
-      <p>Wine Passthrough hanya meneruskan perintah aplikasi ke hardware; yang menentukan perubahan adalah tombol
+    <details><summary data-i18n="faq5_s">Apakah ini aman untuk disk sistem saya?</summary>
+      <p data-i18n="faq5_p">Wine Passthrough hanya meneruskan perintah aplikasi ke hardware; yang menentukan perubahan adalah tombol
          yang kamu klik. Karena itu cek <b>nama/serial drive sebelum START</b>. Jangan pernah memilih disk yang
          berisi sistem Linux kamu — biasanya yang paling besar, bukan USB, dan bukan SSD target.</p></details>
 
-    <details><summary>Komputer saya bisa pakai ini? Biayanya?</summary>
-      <p>Bisa di Linux 64-bit dengan akses root (teruji di Arch Linux). Gratis dan terbuka.
+    <details><summary data-i18n="faq6_s">Komputer saya bisa pakai ini? Biayanya?</summary>
+      <p data-i18n="faq6_p">Bisa di Linux 64-bit dengan akses root (teruji di Arch Linux). Gratis dan terbuka.
          File MPTool-nya sendiri tetap pakai yang resmi dari pabrik SSD kamu — halaman ini hanya membuat
          Wine-nya mampu menjalankannya di Linux.</p></details>
 
-    <details class="tech"><summary><i class="fa-solid fa-chevron-right faic"></i>detail teknis (untuk developer)</summary>
-      <p>Posisinya: Wine resmi menggarap user-space; fork ini menggarap scope kernel/driver-nya —
+    <details class="tech"><summary><i class="fa-solid fa-chevron-right faic"></i><span data-i18n="faq7_s">detail teknis (untuk developer)</span></summary>
+      <p data-i18n="faq7_p">Posisinya: Wine resmi menggarap user-space; fork ini menggarap scope kernel/driver-nya —
          USB &amp; SATA passthrough di lapisan driver Wine. Inti patch-nya:
          <code>IOCTL_ATA_PASS_THROUGH(_DIRECT)</code> dan <code>IOCTL_SCSI_PASS_THROUGH(_DIRECT)</code>
          diteruskan ke SG_IO Linux; mountmgr membaca layout MBR/GPT asli dan mendukung CREATE/DELETE/SET_LAYOUT;
@@ -325,14 +364,14 @@ sudo env DISPLAY=:0 WINEPREFIX=/root/mptool-prefix WINEARCH=win64 \
 
 <footer class="dots">
   <div class="wrap">
-    <p class="eyebrow">Kode sumber</p>
-    <h2>Terbuka. Silakan pakai.</h2>
+    <p class="eyebrow" data-i18n="foot_eyebrow">Kode sumber</p>
+    <h2 data-i18n="foot_h2">Terbuka. Silakan pakai.</h2>
     <div class="srcrow">
-      <a href="https://github.com/kelvinzer0/wine/releases/download/wine-passthrough-12.0-rc2.1/wine-patched.tar.gz">Unduh Wine Passthrough<span>release · wine-patched.tar.gz</span></a>
-      <a href="https://github.com/kelvinzer0/wine">Kode sumber Wine<span>github.com/kelvinzer0/wine</span></a>
-      <a href="https://github.com/kelvinzer0/wine-passthrough">Kode website ini<span>github.com/kelvinzer0/wine-passthrough</span></a>
+      <a href="https://github.com/kelvinzer0/wine/releases/download/wine-passthrough-12.0-rc2.1/wine-patched.tar.gz" data-i18n="src1">Unduh Wine Passthrough<span>release · wine-patched.tar.gz</span></a>
+      <a href="https://github.com/kelvinzer0/wine" data-i18n="src2">Kode sumber Wine<span>github.com/kelvinzer0/wine</span></a>
+      <a href="https://github.com/kelvinzer0/wine-passthrough" data-i18n="src3">Kode website ini<span>github.com/kelvinzer0/wine-passthrough</span></a>
     </div>
-    <p class="fine">Build <a href="https://github.com/kelvinzer0/wine/actions/runs/49205285139">CI run 49205285139</a> ·
+    <p class="fine" data-i18n="foot_fine">Build <a href="https://github.com/kelvinzer0/wine/actions/runs/49205285139">CI run 49205285139</a> ·
       perubahan terakhir <a href="https://github.com/kelvinzer0/wine/commit/81600f1">commit 81600f1</a> ·
       fokus fork ini di scope kernel/driver (USB &amp; SATA passthrough), Wine resmi fokus user-space ·
       Fork dari <a href="https://www.winehq.org">Wine</a> (LGPL-2.1).
@@ -346,13 +385,67 @@ document.querySelectorAll('.copy').forEach(function(btn){
     var el = document.getElementById(btn.getAttribute('data-copy'));
     if(!el) return;
     var txt = el.innerText;
-    function done(){ var o=btn.innerText; btn.innerText='tersalin ✓';
+    function done(){ var o=btn.innerText; btn.innerText=(window.__wp_copy_done||'tersalin ✓');
       setTimeout(function(){ btn.innerText=o; }, 1800); }
     if(navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(txt).then(done, done);
     } else { done(); }
   });
 });
+/* ---- multi-language (lang.json) ---- */
+(function(){
+  var btn=document.getElementById('langBtn'), menu=document.getElementById('langMenu'),
+      label=document.getElementById('langLabel');
+  if(!btn||!menu) return;
+  var dict=null, cur='id';
+  function norm(l){ l=(l||'').toLowerCase(); if(l==='cn'||l.indexOf('zh')===0) return 'zh';
+    var base=l.slice(0,2);
+    if(['id','en','ru','ar'].indexOf(base)>=0) return base; return 'id'; }
+  function apply(l){
+    if(!dict || !dict[l]) return;
+    cur=l;
+    var d=dict[l];
+    document.documentElement.lang = (l==='zh'?'zh-CN':l);
+    document.documentElement.dir = (l==='ar'?'rtl':'ltr');
+    label.textContent = l.toUpperCase();
+    window.__wp_copy_done = d.copy_done || '✓';
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var v=d[el.getAttribute('data-i18n')];
+      if(v!=null) el.innerHTML=v;
+    });
+    menu.querySelectorAll('button').forEach(function(b){
+      b.classList.toggle('active', b.getAttribute('data-lang')===l);
+    });
+    try{ localStorage.setItem('wp-lang', l); }catch(e){}
+  }
+  window.__wp_apply_lang = apply;
+  fetch('lang.json').then(function(r){ return r.json(); }).then(function(d){
+    dict=d;
+    var start=new URLSearchParams(location.search).get('lang');
+    if(!start){ try{ start=localStorage.getItem('wp-lang'); }catch(e){} }
+    if(!start) start=(navigator.language||'id').slice(0,2);
+    apply(norm(start));
+  }).catch(function(){ /* keep built-in Indonesian HTML */ });
+  btn.addEventListener('click', function(e){
+    e.stopPropagation();
+    var open = menu.hasAttribute('hidden') ? false : true;
+    if(open){ menu.setAttribute('hidden',''); btn.setAttribute('aria-expanded','false'); }
+    else { menu.removeAttribute('hidden'); btn.setAttribute('aria-expanded','true'); }
+  });
+  menu.querySelectorAll('button').forEach(function(b){
+    b.addEventListener('click', function(e){
+      e.stopPropagation();
+      apply(b.getAttribute('data-lang'));
+      menu.setAttribute('hidden',''); btn.setAttribute('aria-expanded','false');
+    });
+  });
+  document.addEventListener('click', function(){
+    menu.setAttribute('hidden',''); btn.setAttribute('aria-expanded','false');
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key==='Escape'){ menu.setAttribute('hidden',''); btn.setAttribute('aria-expanded','false'); }
+  });
+})();
 </script>
 </body>
 </html>
