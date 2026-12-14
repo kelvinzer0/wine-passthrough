@@ -113,12 +113,13 @@
       </div>
       <div class="shot">
         <h3>🛠 MPTool SSD resmi berjalan di Linux</h3>
-        <ul class="checklist">
-          <li><b>MPTool resmi SMI untuk SSD SM2259XT terbuka normal di Linux</b> <span>— jendela “SMI Mass Production Tool”.</span></li>
-          <li><b>Drive SSD muncul di daftar scan</b> <span>— tidak perlu mengakali apa pun; drive kosong tanpa partisi pun terdeteksi.</span></li>
-          <li><b>Produksi/flashing selesai dan tersimpan buktinya</b> <span>— file hasil <code class="mono">GoldISP.bin</code> (393.216 byte) dibuat oleh MPTool-nya sendiri, dan SSD-nya boot normal dengan firmware produksi sesudahnya.</span></li>
-        </ul>
-        <p class="cap">Artinya: aplikasi pabrik untuk mengisi firmware SSD bisa dipakai sepenuhnya dari Linux.</p>
+        <img src="assets/mptool-gui.png" alt="MPTool resmi SMI: SSD SM2259 terdeteksi di Port 01, status Ready, kapasitas 114473 MB">
+        <p class="cap">MPTool resmi pabrik (SMI Mass Production Tool) di Linux: SSD SM2259 terdeteksi di
+           <b>Port 01 — Ready</b>, kapasitas <b>114473 MB</b>, serial <code class="mono">AA000000000000001177</code>
+           (kolom serial di jendela terlihat terpotong karena jendelanya sempit).
+           Di bagian bawah terbaca chip flash <code class="mono">Micron MT29F512G08EBLDE (B37R)</code> dan firmware <code class="mono">ISP2259.bin</code> yang sudah terisi.
+           Produksi/flashing dengan tool ini juga sudah pernah selesai penuh — hasilnya tersimpan sebagai file <code class="mono">GoldISP.bin</code> (393.216 byte), dan SSD-nya boot normal sesudahnya.
+           Artinya: aplikasi pabrik untuk mengisi firmware SSD bisa dipakai sepenuhnya dari Linux.</p>
       </div>
     </div>
   </section>
