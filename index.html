@@ -435,9 +435,7 @@ sudo env DISPLAY=:0 WINEPREFIX=/root/mptool-prefix WINEARCH=win64 \
       <p data-i18n="faq2_p">Aplikasi seperti MPTool dan Rufus perlu izin khusus untuk berbicara langsung ke hardware disk. Di Linux, izin itu hanya diberikan ke program yang berjalan sebagai root. Karena itu perintahnya memakai <code>sudo</code> dan folder khusus di <code>/root/</code>. Itu normal, asalkan kamu selalu cek drive mana yang dipilih. Bisa tanpa root? Untuk ATA/SCSI passthrough, <code>wine</code> diberi CAP_SYS_RAWIO lewat <code>setcap</code> dan user perlu akses ke block device; USB butuh aturan udev. Jalur yang divalidasi penuh sejauh ini tetap mode root, jadi mode non-root belum dijadikan default.</p></details>
 
     <details><summary data-i18n="faq3_s">Di komputer saya kok wine-nya ada dua?</summary>
-      <p data-i18n="faq3_p">Beberapa distro menyertakan Wine bawaannya sendiri, dan versi Wine distro dan Wine Passthrough sama-sama
-         tertulis “12.0-rc2” sehingga membingungkan. Installer di halaman ini menghapus Wine distro dan memasang
-         hanya Wine Passthrough, jadi <code>wine</code> sekarang selalu yang benar.</p></details>
+      <p data-i18n="faq3_p">Beberapa distro menyertakan Wine bawaannya sendiri, dan versi Wine distro dan Wine Passthrough sama-sama tertulis “12.0-rc2” sehingga membingungkan. Installer di halaman ini memasang Wine Passthrough secara terpisah di <code>/opt/wine-patched</code> tanpa menyentuh Wine distro. Jadi pastikan kamu memanggil <code>/opt/wine-patched/bin/wine</code> (atau tambahkan sendiri <code>alias wine=…</code>) saat menjalankan tool hardware.</p></details>
 
     <details><summary data-i18n="faq4_s">Drive saya tidak muncul di daftar, bagaimana?</summary>
       <p data-i18n="faq4_p">Cabut lalu colok ulang drive-nya, tunggu beberapa detik, tutup dan jalankan ulang aplikasinya. Pastikan yang dijalankan perintah Langkah 03 dengan <code>/opt/wine-patched/bin/wine</code>, bukan <code>wine</code> polos dari folder lain.</p></details>
