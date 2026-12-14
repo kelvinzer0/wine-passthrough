@@ -5,263 +5,323 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wine Passthrough — MPTool SSD &amp; Rufus langsung di Linux</title>
 <meta name="description" content="Jalankan MPTool SSD resmi dan Rufus langsung di Linux seperti di Windows. Tanpa dual-boot, tanpa virtual machine.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0b0e14; --panel:#141926; --panel2:#1a2130; --line:#263049;
-    --text:#eef1f7; --muted:#a7b1c4; --accent:#4da3ff; --green:#3ddc97;
-    --red:#ff6b6b; --amber:#ffb454; --code:#0d1117;
+    --ink:#0b1217; --ink2:#0f1d24; --ink3:#132a33;
+    --teal:#00a8be; --teald:#00808f; --teall:#5fd7d7;
+    --mag:#d43fce; --org:#fd8c21;
+    --g:#f2f7f8; --txt:#0b1217; --mute:#4b5960; --line:#cfe0e3;
+    --muted-d:#8fb3ba; --line-d:#1e3a42;
+    --disp:'Funnel Display',Inter,system-ui,sans-serif;
+    --sans:Inter,system-ui,sans-serif;
+    --mono:'IBM Plex Mono',ui-monospace,monospace;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--text);
-    font:18px/1.7 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-  a{color:var(--accent)}
-  code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
-  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
-  header{position:sticky;top:0;background:rgba(11,14,20,.94);border-bottom:1px solid var(--line);z-index:10}
-  nav{display:flex;align-items:center;gap:16px;min-height:60px;flex-wrap:wrap;padding:8px 0}
-  nav .brand{font-weight:800;font-size:20px;color:var(--text);text-decoration:none}
-  nav .links{margin-left:auto;display:flex;gap:16px;font-size:16px;flex-wrap:wrap}
-  nav .links a{color:var(--muted);text-decoration:none}
-  nav .links a:hover{color:var(--text)}
-  .hero{padding:64px 0 28px;text-align:center}
-  .hero h1{font-size:42px;line-height:1.2;margin:0 0 16px}
-  .hero h1 .hl{color:var(--accent)}
-  .hero p.lead{color:var(--muted);font-size:20px;max-width:740px;margin:0 auto 28px}
-  .btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-  .btn{display:inline-block;padding:14px 26px;border-radius:10px;font-weight:700;font-size:17px;
-    border:1px solid var(--line);text-decoration:none;cursor:pointer;background:var(--panel);color:var(--text)}
-  .btn.primary{background:var(--accent);color:#06121f;border-color:var(--accent)}
-  .btn:hover{opacity:.88}
-  section{padding:40px 0}
-  h2{font-size:30px;margin:0 0 8px}
-  h3{font-size:21px}
-  .sub{color:var(--muted);margin:0 0 24px;font-size:18px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
-  .card h3{margin:4px 0 8px}
-  .card p{margin:0;color:var(--muted);font-size:16.5px}
-  .card .big{font-size:34px;line-height:1}
-  .shot{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
-  .shot h3{margin-top:0}
-  .shot img{width:100%;border-radius:10px;border:1px solid var(--line);display:block;background:#fff}
-  .shot .cap{color:var(--muted);font-size:16px;margin:12px 0 0}
-  .checklist{list-style:none;padding:0;margin:10px 0 0}
-  .checklist li{padding:6px 0 6px 30px;position:relative;color:var(--text);font-size:16.5px}
-  .checklist li::before{content:"✓";position:absolute;left:0;top:6px;color:var(--green);font-weight:800}
-  .checklist li span{color:var(--muted)}
-  .step{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:18px}
-  .step .num{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;
-    background:var(--accent);color:#06121f;font-weight:800;font-size:19px;margin-bottom:10px}
-  .step h3{margin:0 0 6px}
-  .step p{color:var(--muted);margin:0 0 12px;font-size:16.5px}
-  .cmdbox{position:relative}
-  .cmdbox pre{background:var(--code);border:1px solid var(--line);border-radius:10px;padding:16px 70px 16px 16px;
-    overflow-x:auto;font-size:15.5px;line-height:1.55;margin:0}
-  .cmdbox .copy{position:absolute;top:8px;right:8px;background:var(--panel2);color:var(--text);
-    border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:14px;cursor:pointer;font-weight:600}
-  .cmdbox .copy:hover{border-color:var(--accent);color:var(--accent)}
-  .c{color:#7c8aa0}
-  ol.plain{font-size:17px;color:var(--text)}
-  ol.plain li{margin-bottom:10px}
-  ol.plain li span{color:var(--muted)}
-  .danger{background:#2b1416;border:2px solid #7a2b31;border-radius:14px;padding:18px 22px}
-  .danger b{color:var(--red)}
-  .danger p{margin:6px 0 0;color:#f3c1c5}
-  details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:12px}
-  summary{cursor:pointer;font-weight:700;font-size:18px}
-  details p{color:var(--muted);margin:10px 0 0}
-  details.tech{font-size:15.5px}
-  details.tech summary{font-size:16px;color:var(--muted)}
+  body{margin:0;background:var(--g);color:var(--txt);font:17px/1.65 var(--sans);
+    -webkit-font-smoothing:antialiased}
+  a{color:var(--teald)}
+  code,pre{font-family:var(--mono)}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+  .dots{background-image:radial-gradient(rgba(140,220,230,.13) 1px,transparent 1.4px);background-size:5px 5px}
+
+  /* ---------- nav ---------- */
+  header{position:absolute;top:0;left:0;right:0;z-index:10}
+  nav{display:flex;align-items:center;gap:26px;padding:22px 0}
+  nav .brand{font-family:var(--disp);font-weight:700;font-size:21px;letter-spacing:.24em;
+    color:#fff;text-decoration:none;text-transform:uppercase}
+  nav .links{margin-left:auto;display:flex;align-items:center;gap:26px;font-size:15.5px}
+  nav .links a{color:#d7e5e8;text-decoration:none}
+  nav .links a:hover{color:#fff}
+  nav .ghbtn{background:var(--teal);color:#04161b!important;padding:11px 22px;font-weight:600}
+  nav .ghbtn:hover{background:var(--teall)}
+
+  /* ---------- hero (dark) ---------- */
+  .hero{background:var(--ink);color:#fff;padding:150px 0 0;overflow:hidden;position:relative}
+  .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:170px;pointer-events:none;
+    background:linear-gradient(to top,rgba(0,168,190,.28),transparent)}
+  .eyebrow{font-family:var(--mono);font-size:12.5px;letter-spacing:.34em;text-transform:uppercase;
+    color:var(--teall);margin:0 0 18px}
+  .hero h1{font-family:var(--disp);font-weight:600;font-size:clamp(40px,6vw,68px);
+    line-height:1.04;letter-spacing:-.015em;margin:0 0 22px;max-width:820px}
+  .hero p.lead{color:#b9cdd1;font-size:18.5px;max-width:640px;margin:0 0 30px}
+  .hero .btnrow{display:flex;gap:0;flex-wrap:wrap;margin-bottom:30px}
+  .btn{display:inline-block;padding:15px 26px;font-size:16px;font-weight:600;text-decoration:none;
+    border:0;cursor:pointer;font-family:var(--sans);line-height:1.2}
+  .btn.teal{background:var(--teal);color:#04161b}
+  .btn.teal:hover{background:var(--teall)}
+  .btn.ghost{background:transparent;color:#d7e5e8;box-shadow:inset 0 0 0 1px #33525c}
+  .btn.ghost:hover{color:#fff;box-shadow:inset 0 0 0 1px var(--teal)}
+  .cmdbox{position:relative;max-width:880px;margin:0 0 14px}
+  .cmdbox pre{background:var(--ink2);border-left:3px solid var(--teal);color:#e8f4f6;
+    padding:16px 100px 16px 18px;overflow-x:auto;font-size:15px;line-height:1.55;margin:0;white-space:pre}
+  .cmdbox .prompt{color:var(--teal)}
+  .cmdbox .copy{position:absolute;top:50%;right:12px;transform:translateY(-50%);
+    background:var(--ink2);border:0;color:var(--muted-d);font-family:var(--sans);font-size:14px;cursor:pointer;padding:8px 10px}
+  .cmdbox .copy:hover{color:#fff}
+  .hero .note{color:#6d8a91;font-size:14.5px;margin:0 0 34px;font-family:var(--mono)}
+  .heroshot{position:relative;z-index:2;border:1px solid var(--line-d);background:var(--ink2);padding:14px}
+  .heroshot img{width:100%;max-width:540px;margin:0 auto;display:block;background:#fff}
+  .heroshot .cap{color:var(--muted-d);font-size:15px;padding:12px 4px 2px;margin:0}
+  .heroshot .cap b{color:#fff}
+
+  /* ---------- dark sections ---------- */
+  .dark{background:var(--ink);color:#e8f4f6;padding:76px 0}
+  .dark h2{font-family:var(--disp);font-weight:600;font-size:clamp(30px,4vw,44px);
+    line-height:1.1;margin:0 0 14px;color:#fff;letter-spacing:-.01em}
+  .dark .sub{color:#b9cdd1;max-width:680px;margin:0 0 34px;font-size:17.5px}
+  .numcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));border:1px solid var(--line-d)}
+  .numcards .nc{padding:22px 22px 26px;border-right:1px solid var(--line-d);background:rgba(19,42,51,.35)}
+  .numcards .nc:last-child{border-right:0}
+  .nc .no{font-family:var(--mono);font-size:12px;color:var(--teal);letter-spacing:.1em}
+  .nc h3{font-family:var(--disp);color:#fff;font-size:20px;margin:10px 0 8px;font-weight:600}
+  .nc p{color:#9db8be;font-size:15px;margin:0;line-height:1.6}
+  .shotpanel{border:1px solid var(--line-d);background:var(--ink2);padding:14px;margin-top:26px}
+  .shotpanel img{width:100%;max-width:680px;margin:0 auto;display:block;background:#fff}
+  .shotpanel .cap{color:var(--muted-d);font-size:15.5px;padding:12px 4px 2px;margin:0}
+  .shotpanel .cap b{color:#fff}
+  .shotpanel .cap code{color:var(--teall);font-size:14px}
+
+  /* ---------- light sections ---------- */
+  .light{background:#fff;padding:76px 0}
+  .light.alt{background:var(--g)}
+  .light h2{font-family:var(--disp);font-weight:600;font-size:clamp(30px,4vw,44px);
+    line-height:1.1;margin:0 0 14px;letter-spacing:-.01em}
+  .light .eyebrow{color:var(--teald)}
+  .light .sub{color:var(--mute);max-width:700px;margin:0 0 34px;font-size:17.5px}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:0;border:1px solid var(--line)}
+  .step{background:#fff;padding:26px 24px 28px;border-right:1px solid var(--line)}
+  .step:last-child{border-right:0}
+  .step .no{font-family:var(--mono);font-size:12px;color:var(--teald);letter-spacing:.1em}
+  .step h3{font-family:var(--disp);font-size:21px;margin:10px 0 8px;font-weight:600}
+  .step p{color:var(--mute);font-size:15.5px;margin:0 0 14px}
+  .cmdbox.lightcmd pre{background:var(--ink);border-left:3px solid var(--teal);color:#e8f4f6;
+    padding:14px 74px 14px 16px;font-size:14px}
+  .cmdbox.lightcmd .copy{color:#7d97a0;background:var(--ink)}
+  .cmdbox.lightcmd .copy:hover{color:#fff}
+  .danger{border:1px solid var(--line);border-left:4px solid var(--org);background:#fff7ec;
+    padding:20px 24px;margin-top:26px}
+  .danger b{color:#9a4a00}
+  .danger p{margin:6px 0 0;color:#5c4a33;font-size:16px}
+  .twocol{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:0;border:1px solid var(--line)}
+  .twocol .col{background:#fff;padding:28px;border-right:1px solid var(--line)}
+  .twocol .col:last-child{border-right:0}
+  .twocol h3{font-family:var(--disp);font-size:22px;margin:0 0 14px;font-weight:600}
+  .twocol ol{margin:0;padding-left:22px;color:var(--mute);font-size:16px}
+  .twocol ol li{margin-bottom:10px}
+  .twocol ol li b{color:var(--txt)}
+  details{border-top:1px solid var(--line);padding:18px 2px}
+  details:last-of-type{border-bottom:1px solid var(--line)}
+  summary{cursor:pointer;font-weight:600;font-size:17.5px}
+  summary:hover{color:var(--teald)}
+  details p{color:var(--mute);margin:10px 0 2px;max-width:760px;font-size:16px}
+  details.tech summary{color:var(--mute);font-weight:500;font-size:15.5px;font-family:var(--mono)}
   details.tech p{font-size:15px}
-  footer{border-top:1px solid var(--line);padding:26px 0 44px;color:var(--muted);font-size:15px}
-  .srcbtns{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
-  @media (max-width:640px){ .hero h1{font-size:32px} body{font-size:17px} }
+
+  /* ---------- footer / source (dark) ---------- */
+  footer{background:var(--ink);color:#b9cdd1;padding:76px 0 44px}
+  footer h2{font-family:var(--disp);color:#fff;font-weight:600;font-size:clamp(30px,4vw,44px);
+    line-height:1.1;margin:0 0 24px;letter-spacing:-.01em}
+  footer .fine{color:#6d8a91;font-size:14px;margin-top:34px;border-top:1px solid var(--line-d);padding-top:20px}
+  footer a{color:var(--teall)}
+  .srcrow{display:flex;gap:0;flex-wrap:wrap;border:1px solid var(--line-d)}
+  .srcrow a{flex:1 1 240px;padding:20px 22px;color:#e8f4f6;text-decoration:none;
+    border-right:1px solid var(--line-d);font-weight:600;font-size:16px}
+  .srcrow a:last-child{border-right:0}
+  .srcrow a span{display:block;color:var(--muted-d);font-weight:400;font-size:13px;margin-top:5px;
+    font-family:var(--mono);word-break:break-all}
+  .srcrow a:hover{background:var(--ink3)}
+  @media (max-width:760px){
+    nav .links{gap:14px;font-size:14px}
+    .numcards .nc,.step,.twocol .col{border-right:0;border-bottom:1px solid var(--line-d)}
+    .light .step,.light .twocol .col{border-bottom:1px solid var(--line)}
+  }
 </style>
 </head>
 <body>
-<header><div class="wrap"><nav>
-  <a class="brand" href="#">🍷 Wine Passthrough</a>
-  <div class="links">
-    <a href="#bukti">Bukti</a><a href="#install">Cara Install</a><a href="#cara">Cara Pakai</a><a href="#faq">Tanya Jawab</a><a href="#source">Kode Sumber</a>
-  </div>
-</nav></div></header>
 
-<div class="wrap">
+<div class="hero dots">
+  <header><div class="wrap"><nav>
+    <a class="brand" href="#">Wine&nbsp;Passthrough</a>
+    <div class="links">
+      <a href="#bukti">Bukti</a><a href="#install">Install</a><a href="#cara">Cara Pakai</a><a href="#faq">Tanya Jawab</a>
+      <a class="ghbtn" href="https://github.com/kelvinzer0/wine">GitHub</a>
+    </div>
+  </nav></div></header>
 
-  <div class="hero">
-    <h1>Pakai <span class="hl">MPTool SSD</span> &amp; <span class="hl">Rufus</span><br>langsung di Linux, seperti di Windows</h1>
-    <p class="lead">Program-program Windows untuk SSD dan USB itu sekarang bisa jalan di Linux —
-       tanpa dual-boot, tanpa mesin virtual. Colok drive-nya, jalankan aplikasinya, selesai.</p>
-    <div class="btns">
-      <a class="btn primary" href="#install">Install sekarang (1 perintah)</a>
-      <a class="btn" href="#bukti">Lihat buktinya dulu</a>
+  <div class="wrap">
+    <p class="eyebrow">Wine untuk tool SSD &amp; USB — di Linux</p>
+    <h1>MPTool SSD &amp; Rufus,<br>langsung di Linux.</h1>
+    <p class="lead">Wine Passthrough adalah Wine khusus yang meneruskan perintah aplikasi
+       langsung ke SSD dan USB kamu apa adanya. Flash firmware SSD dengan MPTool resmi pabrik,
+       dan bikin USB bootable dengan Rufus — tanpa dual-boot, tanpa mesin virtual.</p>
+
+    <div class="cmdbox">
+      <button class="copy" data-copy="cmd0">copy</button>
+      <pre id="cmd0"><span class="prompt">$</span> curl -fsSL https://kelvinzer0.github.io/wine-passthrough/install.sh | sudo bash</pre>
+    </div>
+    <p class="note">↑ satu perintah itu saja untuk memasang · gratis · Linux 64-bit (root/sudo)</p>
+
+    <div class="btnrow">
+      <a class="btn teal" href="https://github.com/kelvinzer0/wine/releases/download/wine-passthrough-12.0-rc2.1/wine-patched.tar.gz">Unduh Wine Passthrough</a>
+      <a class="btn ghost" href="https://github.com/kelvinzer0/wine">Kode sumber</a>
+    </div>
+
+    <div class="heroshot">
+      <img src="assets/rufus-gui.png" alt="Rufus di Linux: USB Lexar terdeteksi sebagai satu device, status READY">
+      <p class="cap">Rufus di Linux — USB terdeteksi <b>satu device yang benar</b>, status <b>READY</b>. Persis seperti di Windows.</p>
     </div>
   </div>
+</div>
 
-  <section id="bukti">
-    <h2>📸 Bukti nyatanya</h2>
-    <p class="sub">Screenshot asli dari komputer Linux — bukan gambar contoh.</p>
-    <div class="grid" style="grid-template-columns:1fr">
-      <div class="shot">
-        <h3>Rufus berjalan di Linux</h3>
-        <img src="assets/rufus-gui.png" alt="Aplikasi Rufus di Linux, USB Lexar terdeteksi, status READY">
-        <p class="cap">USB Lexar langsung terdeteksi <b>satu device</b> dengan benar:
-           <code class="mono">PRET (H:) [32 GB]</code> dan status <b>READY</b> (siap dipakai).
-           Sesudah FORMAT/START diklik, USB-nya terverifikasi dari Linux berisi file boot FreeDOS lengkap
-           (<code class="mono">KERNEL.SYS</code>, <code class="mono">COMMAND.COM</code>, <code class="mono">AUTOEXEC.BAT</code>) — persis seperti hasil dari Windows.</p>
+<section class="dark dots" id="bukti" style="padding-top:64px">
+  <div class="wrap">
+    <p class="eyebrow">Buktinya</p>
+    <h2>Sudah terbukti jalan.</h2>
+    <p class="sub">Bukan gambar contoh — ini tangkapan layar dan hasil verifikasi dari komputer Linux yang sama.</p>
+
+    <div class="numcards">
+      <div class="nc"><div class="no">01</div><h3>USB bootable jadi</h3>
+        <p>Rufus menyelesaikan flash FreeDOS dari nol: partisi dibuat, diformat, file disalin. Hasilnya terverifikasi dari Linux — MBR bootable, FAT32 berlabel MANTUL, file boot lengkap.</p></div>
+      <div class="nc"><div class="no">02</div><h3>SSD terdeteksi di MPTool</h3>
+        <p>MPTool resmi pabrik membuka daftar drive-nya dan menemukan SSD SM2259 — termasuk drive kosong tanpa partisi yang biasanya tidak terlihat oleh tool lain.</p></div>
+      <div class="nc"><div class="no">03</div><h3>Produksi selesai penuh</h3>
+        <p>Flash firmware produksi lewat MPTool selesai, buktinya tersimpan sebagai file <span style="font-family:var(--mono)">GoldISP.bin</span>, dan SSD-nya boot normal dengan firmware barunya.</p></div>
+    </div>
+
+    <div class="shotpanel">
+      <img src="assets/mptool-gui.png" alt="MPTool resmi SMI di Linux: SSD terdeteksi Ready, kapasitas 114473 MB">
+      <p class="cap">MPTool resmi (SMI Mass Production Tool untuk SM2259XT) di Linux: SSD terdeteksi
+         <b>Ready</b> — kapasitas <b>114473 MB</b>, serial <code>AA000000000000001177</code>, chip flash
+         <code>Micron MT29F512G08EBLDE (B37R)</code>, firmware <code>ISP2259.bin</code> sudah terisi.
+         Kolom serial terlihat terpotong karena jendela aplikasinya sedang sempit.</p>
+    </div>
+  </div>
+</section>
+
+<section class="light" id="install">
+  <div class="wrap">
+    <p class="eyebrow">Install</p>
+    <h2>Tiga langkah, selesai.</h2>
+    <p class="sub">Butuh komputer Linux 64-bit dengan akses root/sudo. Perintah di bawah bisa langsung di-copy.</p>
+
+    <div class="steps">
+      <div class="step"><div class="no">01</div><h3>Pasang</h3>
+        <p>Satu perintah ini mengunduh, memasang, dan merapikan sendiri — termasuk menghapus Wine bawaan distro yang bisa membingungkan (keduanya sama-sama tertulis “12.0-rc2”).</p>
+        <div class="cmdbox lightcmd"><button class="copy" data-copy="cmd1">copy</button>
+          <pre id="cmd1">curl -fsSL https://kelvinzer0.github.io/wine-passthrough/install.sh | sudo bash</pre></div>
       </div>
-      <div class="shot">
-        <h3>🛠 MPTool SSD resmi berjalan di Linux</h3>
-        <img src="assets/mptool-gui.png" alt="MPTool resmi SMI: SSD SM2259 terdeteksi di Port 01, status Ready, kapasitas 114473 MB">
-        <p class="cap">MPTool resmi pabrik (SMI Mass Production Tool) di Linux: SSD SM2259 terdeteksi di
-           <b>Port 01 — Ready</b>, kapasitas <b>114473 MB</b>, serial <code class="mono">AA000000000000001177</code>
-           (kolom serial di jendela terlihat terpotong karena jendelanya sempit).
-           Di bagian bawah terbaca chip flash <code class="mono">Micron MT29F512G08EBLDE (B37R)</code> dan firmware <code class="mono">ISP2259.bin</code> yang sudah terisi.
-           Produksi/flashing dengan tool ini juga sudah pernah selesai penuh — hasilnya tersimpan sebagai file <code class="mono">GoldISP.bin</code> (393.216 byte), dan SSD-nya boot normal sesudahnya.
-           Artinya: aplikasi pabrik untuk mengisi firmware SSD bisa dipakai sepenuhnya dari Linux.</p>
+      <div class="step"><div class="no">02</div><h3>Izinkan tampilan</h3>
+        <p>Aplikasi berjalan sebagai root, jadi jendelanya perlu izin tampil sekali setiap komputer menyala:</p>
+        <div class="cmdbox lightcmd"><button class="copy" data-copy="cmd2">copy</button>
+          <pre id="cmd2">xhost +SI:localuser:root</pre></div>
       </div>
-    </div>
-  </section>
-
-  <section>
-    <h2>Buat apa sih ini?</h2>
-    <p class="sub">Tiga hal yang sekarang bisa kamu lakukan dari Linux:</p>
-    <div class="grid">
-      <div class="card"><div class="big">💾</div><h3>Flash firmware SSD</h3>
-        <p>Pakai MPTool <b>resmi dari pabrik SSD</b> untuk mengisi/memperbaiki firmware — biasanya hanya ada versi Windows-nya. Sekarang bisa dari Linux.</p></div>
-      <div class="card"><div class="big">🔌</div><h3>Bikin USB bootable</h3>
-        <p>Pakai <b>Rufus</b> untuk membuat flashdisk yang bisa boot (install Windows/Linux, FreeDOS, dll.) — langsung dari Linux, hasilnya sama seperti dari Windows.</p></div>
-      <div class="card"><div class="big">🔧</div><h3>Aplikasi lain sejenis juga jalan</h3>
-        <p>Tool-tool Windows lain yang membaca/menulis disk secara langsung (diagnostik, format, dsb.) ikut terbantu karena akses hardware-nya diteruskan apa adanya.</p></div>
-    </div>
-  </section>
-
-  <section id="install">
-    <h2>🧩 Cara install — 3 langkah saja</h2>
-    <p class="sub">Butuh komputer Linux 64-bit dengan akses <b>root/sudo</b>. Langkah 1 adalah satu perintah yang bisa di-copy.</p>
-
-    <div class="step">
-      <div class="num">1</div>
-      <h3>Unduh &amp; pasang</h3>
-      <p>Copy perintah ini ke terminal, tekan Enter, masukkan password sudo bila diminta.
-         Script akan mengunduh, memasang, dan merapikan sendiri (termasuk menghapus Wine bawaan distro yang bisa membingungkan).</p>
-      <div class="cmdbox"><button class="copy" data-copy="cmd1">Salin</button>
-        <pre id="cmd1">curl -fsSL https://kelvinzer0.github.io/wine-passthrough/install.sh | sudo bash</pre></div>
-    </div>
-
-    <div class="step">
-      <div class="num">2</div>
-      <h3>Izinkan jendela aplikasi tampil</h3>
-      <p>Sesudah komputer/sesi nyala, jalankan sekali perintah ini agar jendela aplikasi (yang berjalan sebagai root) bisa muncul di layar:</p>
-      <div class="cmdbox"><button class="copy" data-copy="cmd2">Salin</button>
-        <pre id="cmd2">xhost +SI:localuser:root</pre></div>
-    </div>
-
-    <div class="step">
-      <div class="num">3</div>
-      <h3>Jalankan aplikasinya</h3>
-      <p><b>Rufus</b> (ganti <code class="mono">/path/ke/rufus.exe</code> dengan lokasi file Rufus kamu):</p>
-      <div class="cmdbox"><button class="copy" data-copy="cmd3">Salin</button>
-        <pre id="cmd3">sudo env DISPLAY=:0 WINEPREFIX=/root/rufus-prefix WINEARCH=win64 \
+      <div class="step"><div class="no">03</div><h3>Jalankan</h3>
+        <p>Rufus — ganti path ke file Rufus kamu:</p>
+        <div class="cmdbox lightcmd"><button class="copy" data-copy="cmd3">copy</button>
+          <pre id="cmd3">sudo env DISPLAY=:0 WINEPREFIX=/root/rufus-prefix WINEARCH=win64 \
   /opt/wine-patched/bin/wine /path/ke/rufus.exe</pre></div>
-      <p style="margin-top:14px"><b>MPTool SSD</b> (jalankan dari dalam folder MPTool-nya):</p>
-      <div class="cmdbox"><button class="copy" data-copy="cmd4">Salin</button>
-        <pre id="cmd4">cd /path/ke/folder-MPTool-kamu
+        <p style="margin-top:16px">MPTool SSD — dari dalam folder MPTool-nya:</p>
+        <div class="cmdbox lightcmd"><button class="copy" data-copy="cmd4">copy</button>
+          <pre id="cmd4">cd /path/ke/folder-MPTool-kamu
 sudo env DISPLAY=:0 WINEPREFIX=/root/mptool-prefix WINEARCH=win64 \
   /opt/wine-patched/bin/wine SM2259XTMPToolU0715C.exe</pre></div>
-      <p style="margin-top:12px">Pertama kali jalan, Wine menyiapkan folder khusus — tunggu sampai jendela aplikasinya muncul (bisa 10–30 detik).</p>
+      </div>
     </div>
 
     <div class="danger">
-      <b>⚠ Peringatan penting — jangan sampai salah pilih disk!</b>
-      <p>Di jendela Rufus/MPTool selalu cek <b>nama dan serial drive</b> sebelum klik START/produksi.
-         Pilih <b>hanya</b> USB/SSD target yang memang mau diubah. Jangan pernah memilih disk sistem
-         (yang berisi Linux kamu) — nomor urut drive bisa berubah-ubah, nama/serial tidak.</p>
+      <b>⚠ Jangan sampai salah pilih disk!</b>
+      <p>Selalu cek <b>nama dan serial drive</b> sebelum klik START/produksi, dan pilih <b>hanya</b> USB/SSD target yang memang mau diubah.
+         Nomor urut drive bisa berubah antar-run — nama dan serial tidak. Jangan pernah memilih disk sistem yang berisi Linux kamu.</p>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="cara">
-    <h2>▶ Cara pakai, pelan-pelan</h2>
+<section class="light alt" id="cara" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow">Cara pakai</p>
+    <h2>Pelan-pelan, langkah demi langkah.</h2>
+    <p class="sub">Dua hal yang paling sering dilakukan orang dengan Wine Passthrough.</p>
 
-    <h3>Membuat USB bootable dengan Rufus</h3>
-    <ol class="plain">
-      <li>Colok flashdisk-nya. <span>Backup isinya dulu — semua akan terhapus.</span></li>
-      <li>Jalankan Rufus dengan perintah Langkah 3 di atas.</li>
-      <li>Di bagian <b>Device</b>, pastikan yang terpilih adalah flashdisk kamu <span>(nama labelnya, contoh: PRET)</span>.</li>
-      <li>Klik <b>SELECT</b>, pilih file ISO yang mau dipakai.</li>
-      <li>Klik <b>START</b> → <b>OK</b> pada peringatan. Tunggu sampai statusnya selesai.</li>
-      <li>Cabut flashdisk-nya. Selesai — sudah bisa dipakai seperti hasil Rufus di Windows.</li>
-    </ol>
+    <div class="twocol">
+      <div class="col"><h3>🔌 Bikin USB bootable — Rufus</h3>
+        <ol>
+          <li>Colok flashdisk-nya. <b>Isinya akan terhapus semua</b> — backup dulu bila perlu.</li>
+          <li>Jalankan Rufus dengan perintah Langkah 03 di atas.</li>
+          <li>Di bagian <b>Device</b>, pastikan flashdisk kamu yang terpilih <span style="color:var(--mute)">(cek labelnya, contoh: PRET)</span>.</li>
+          <li>Klik <b>SELECT</b>, pilih file ISO yang mau dipakai.</li>
+          <li>Klik <b>START</b> → <b>OK</b>. Tunggu sampai selesai.</li>
+          <li>Cabut flashdisk-nya. Selesai — sama seperti hasil Rufus di Windows.</li>
+        </ol></div>
+      <div class="col"><h3>🛠 Flash SSD — MPTool resmi</h3>
+        <ol>
+          <li>Pasang SSD target-nya, jalankan MPTool dari foldernya (Langkah 03).</li>
+          <li>Tunggu scan selesai. Pastikan <b>SSD target</b> yang terpilih — cek dari <b>serial number-nya</b>, bukan nomor urut port.</li>
+          <li>Ikuti alur tombol produksi di MPTool sesuai panduan pabrik SSD kamu.</li>
+          <li>Sesudah selesai, bukti hasil tersimpan di folder <span style="font-family:var(--mono)">Log file</span> milik MPTool. Lepas SSD-nya dengan aman.</li>
+        </ol></div>
+    </div>
+  </div>
+</section>
 
-    <h3>Flash SSD dengan MPTool resmi</h3>
-    <ol class="plain">
-      <li>Colok/pasang SSD target-nya, lalu jalankan MPTool dari foldernya sendiri (Langkah 3).</li>
-      <li>Tunggu scan selesai. Di daftar drive, pastikan <b>SSD target</b> yang terpilih — cek dari serial number-nya, bukan nomor urut.</li>
-      <li>Ikuti tombol produksi di MPTool sesuai panduan pabriknya.</li>
-      <li>Sesudah selesai, MPTool menyimpan bukti hasil (file di folder <code class="mono">Log file</code>). Lepas SSD-nya dengan aman.</li>
-    </ol>
-  </section>
+<section class="light" id="faq" style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow">Tanya jawab</p>
+    <h2 style="margin-bottom:26px">Yang sering ditanyakan.</h2>
 
-  <section id="faq">
-    <h2>❓ Sering ditanyakan</h2>
-
-    <details><summary>Kenapa harus pakai <code>sudo</code> / root?</summary>
+    <details><summary>Kenapa harus pakai sudo / root?</summary>
       <p>Aplikasi seperti MPTool dan Rufus perlu izin khusus untuk berbicara langsung ke hardware disk.
-         Di Linux izin itu hanya diberikan ke program yang berjalan sebagai root. Karena itu semua perintah
-         di halaman ini memakai <code class="mono">sudo</code> dan folder khusus di <code class="mono">/root/</code> —
-         itu normal dan aman selama kamu paham drive mana yang dipilih.</p></details>
+         Di Linux, izin itu hanya diberikan ke program yang berjalan sebagai root. Karena itu perintahnya memakai
+         <code>sudo</code> dan folder khusus di <code>/root/</code> — itu normal, asalkan kamu selalu cek drive mana yang dipilih.</p></details>
 
-    <details><summary>Di komputer saya kok <code>wine</code>-nya ada dua?</summary>
-      <p>Beberapa distro menyertakan Wine bawaannya sendiri, dan versi Wine distro dan Wine Passthrough
-         sama-sama tertulis “12.0-rc2” sehingga membingungkan. Installer di halaman ini menghapus Wine distro
-         dan memasang hanya Wine Passthrough, jadi sekarang <code class="mono">wine</code> selalu yang benar.</p></details>
+    <details><summary>Di komputer saya kok wine-nya ada dua?</summary>
+      <p>Beberapa distro menyertakan Wine bawaannya sendiri, dan versi Wine distro dan Wine Passthrough sama-sama
+         tertulis “12.0-rc2” sehingga membingungkan. Installer di halaman ini menghapus Wine distro dan memasang
+         hanya Wine Passthrough, jadi <code>wine</code> sekarang selalu yang benar.</p></details>
 
     <details><summary>Drive saya tidak muncul di daftar, bagaimana?</summary>
-      <p>Cabut lalu colok ulang drive-nya, tunggu beberapa detik, lalu jalankan ulang aplikasinya
-         (tutup dulu dengan benar). Pastikan yang kamu jalankan adalah perintah dari Langkah 3 halaman ini
-         dengan <code class="mono">/opt/wine-patched/bin/wine</code> — bukan <code class="mono">wine</code> polos dari folder lain.</p></details>
+      <p>Cabut lalu colok ulang drive-nya, tunggu beberapa detik, tutup dan jalankan ulang aplikasinya.
+         Pastikan yang dijalankan perintah Langkah 03 dengan <code>/opt/wine-patched/bin/wine</code> —
+         bukan <code>wine</code> polos dari folder lain.</p></details>
 
     <details><summary>Apakah ini aman untuk disk sistem saya?</summary>
-      <p>Wine Passthrough sendiri hanya meneruskan perintah aplikasi ke hardware — yang menentukan perubahan
-         adalah tombol yang kamu klik di Rufus/MPTool. Karena itu halaman ini selalu menekankan:
-         <b>cek nama/serial drive sebelum START</b>. Jangan pernah memilih disk yang berisi sistem Linux kamu
-         (biasanya yang paling besar / bukan USB / bukan SSD target).</p></details>
+      <p>Wine Passthrough hanya meneruskan perintah aplikasi ke hardware; yang menentukan perubahan adalah tombol
+         yang kamu klik. Karena itu cek <b>nama/serial drive sebelum START</b>. Jangan pernah memilih disk yang
+         berisi sistem Linux kamu — biasanya yang paling besar, bukan USB, dan bukan SSD target.</p></details>
 
-    <details><summary>Komputer saya bisa pakai ini? Biaya?</summary>
-      <p>Bisa di Linux 64-bit yang punya akses root (teruji di Arch Linux). Gratis dan terbuka.
-         Untuk MPTool-nya sendiri tetap pakai file resmi dari pabrik SSD kamu — halaman ini hanya
-         membuat Wine-nya mampu menjalankannya di Linux.</p></details>
+    <details><summary>Komputer saya bisa pakai ini? Biayanya?</summary>
+      <p>Bisa di Linux 64-bit dengan akses root (teruji di Arch Linux). Gratis dan terbuka.
+         File MPTool-nya sendiri tetap pakai yang resmi dari pabrik SSD kamu — halaman ini hanya membuat
+         Wine-nya mampu menjalankannya di Linux.</p></details>
 
-    <details class="tech"><summary>Detail teknis (untuk developer yang penasaran)</summary>
-      <p>Inti patch-nya: <code>IOCTL_ATA_PASS_THROUGH(_DIRECT)</code> dan
-         <code>IOCTL_SCSI_PASS_THROUGH(_DIRECT)</code> diteruskan ke SG_IO Linux; mountmgr membaca layout
-         MBR/GPT asli dan mendukung CREATE/DELETE/SET_LAYOUT; setupapi menyintesis topologi USB
-         (USB hub → interface <code>&amp;MI_00</code> → <code>USBSTOR\DISK…</code>) seperti Windows;
-         DLL fmifs baru mendelegasikan FormatEx ke mkfs host; disk whole tanpa partisi tetap mendapat
-         nomor PhysicalDrive. Source lengkap ada di bagian Kode Sumber di bawah.</p></details>
-  </section>
+    <details class="tech"><summary>▸ detail teknis (untuk developer)</summary>
+      <p>Inti patch-nya: <code>IOCTL_ATA_PASS_THROUGH(_DIRECT)</code> dan <code>IOCTL_SCSI_PASS_THROUGH(_DIRECT)</code>
+         diteruskan ke SG_IO Linux; mountmgr membaca layout MBR/GPT asli dan mendukung CREATE/DELETE/SET_LAYOUT;
+         setupapi menyintesis topologi USB (hub → <code>&amp;MI_00</code> → <code>USBSTOR\DISK…</code>) seperti Windows;
+         DLL fmifs baru mendelegasikan FormatEx ke mkfs host; disk whole tanpa partisi tetap mendapat nomor
+         PhysicalDrive. Tidak ada serial/alamat device spesifik yang tertanam di kode — semuanya dibaca dari
+         hardware mesin pemakai.</p></details>
+  </div>
+</section>
 
-  <section id="source">
-    <h2>📂 Kode sumber &amp; unduhan</h2>
-    <p class="sub">Semua terbuka — silakan intip, pakai, atau kembangkan.</p>
-    <div class="srcbtns">
-      <a class="btn primary" href="https://github.com/kelvinzer0/wine/releases/download/wine-passthrough-12.0-rc2.1/wine-patched.tar.gz">⬇ Unduh Wine Passthrough</a>
-      <a class="btn" href="https://github.com/kelvinzer0/wine">Kode sumber (GitHub)</a>
-      <a class="btn" href="https://github.com/kelvinzer0/wine-passthrough">Kode website ini</a>
+<footer class="dots">
+  <div class="wrap">
+    <p class="eyebrow">Kode sumber</p>
+    <h2>Terbuka. Silakan pakai.</h2>
+    <div class="srcrow">
+      <a href="https://github.com/kelvinzer0/wine/releases/download/wine-passthrough-12.0-rc2.1/wine-patched.tar.gz">Unduh Wine Passthrough<span>release · wine-patched.tar.gz</span></a>
+      <a href="https://github.com/kelvinzer0/wine">Kode sumber Wine<span>github.com/kelvinzer0/wine</span></a>
+      <a href="https://github.com/kelvinzer0/wine-passthrough">Kode website ini<span>github.com/kelvinzer0/wine-passthrough</span></a>
     </div>
-    <p style="color:var(--muted);margin-top:16px">Versi ini: Wine 12.0-rc2 patched, build
-      <a href="https://github.com/kelvinzer0/wine/actions/runs/49205285139">CI run 49205285139</a> ·
-      perubahan terakhir <a href="https://github.com/kelvinzer0/wine/commit/81600f1">commit 81600f1</a></p>
-  </section>
-
-</div>
-
-<footer><div class="wrap">
-  Wine Passthrough adalah fork dari <a href="https://www.winehq.org">Wine</a> (lisensi LGPL-2.1).
-  Rufus dan MPTool adalah program pemiliknya masing-masing — halaman ini hanya mendokumentasikan
-  Wine yang menjalankannya di Linux.
-</div></footer>
+    <p class="fine">Build <a href="https://github.com/kelvinzer0/wine/actions/runs/49205285139">CI run 49205285139</a> ·
+      perubahan terakhir <a href="https://github.com/kelvinzer0/wine/commit/81600f1">commit 81600f1</a> ·
+      Fork dari <a href="https://www.winehq.org">Wine</a> (LGPL-2.1).
+      Rufus dan MPTool adalah program pemiliknya masing-masing.</p>
+  </div>
+</footer>
 
 <script>
 document.querySelectorAll('.copy').forEach(function(btn){
@@ -269,7 +329,7 @@ document.querySelectorAll('.copy').forEach(function(btn){
     var el = document.getElementById(btn.getAttribute('data-copy'));
     if(!el) return;
     var txt = el.innerText;
-    function done(){ var o=btn.innerText; btn.innerText='Tersalin ✓';
+    function done(){ var o=btn.innerText; btn.innerText='tersalin ✓';
       setTimeout(function(){ btn.innerText=o; }, 1800); }
     if(navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(txt).then(done, done);
