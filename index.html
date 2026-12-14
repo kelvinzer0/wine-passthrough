@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wine Passthrough — MPTool SSD &amp; Rufus langsung di Linux</title>
-<meta name="description" content="Jalankan MPTool SSD resmi dan Rufus langsung di Linux seperti di Windows. Tanpa dual-boot, tanpa virtual machine.">
+<title>Wine Passthrough — USB &amp; SATA passthrough di lapisan driver Wine</title>
+<meta name="description" content="Dukungan USB passthrough dan SATA passthrough di scope kernel/driver Wine. Wine resmi fokus user-space; fork ini membuka lapisan drivernya — Rufus dan MPTool SSD adalah contohnya.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <style>
   :root{
     --ink:#0b1217; --ink2:#0f1d24; --ink3:#132a33;
@@ -113,6 +114,8 @@
   .twocol ol{margin:0;padding-left:22px;color:var(--mute);font-size:16px}
   .twocol ol li{margin-bottom:10px}
   .twocol ol li b{color:var(--txt)}
+  .faic{color:var(--teald);margin-right:10px}
+  .danger .faic{color:#c26a00}
   details{border-top:1px solid var(--line);padding:18px 2px}
   details:last-of-type{border-bottom:1px solid var(--line)}
   summary{cursor:pointer;font-weight:600;font-size:17.5px}
@@ -153,11 +156,12 @@
   </nav></div></header>
 
   <div class="wrap">
-    <p class="eyebrow">Wine untuk tool SSD &amp; USB — di Linux</p>
-    <h1>MPTool SSD &amp; Rufus,<br>langsung di Linux.</h1>
-    <p class="lead">Wine Passthrough adalah Wine khusus yang meneruskan perintah aplikasi
-       langsung ke SSD dan USB kamu apa adanya. Flash firmware SSD dengan MPTool resmi pabrik,
-       dan bikin USB bootable dengan Rufus — tanpa dual-boot, tanpa mesin virtual.</p>
+    <p class="eyebrow">USB &amp; SATA passthrough · scope kernel Wine</p>
+    <h1>USB &amp; SATA passthrough,<br>di lapisan driver Wine.</h1>
+    <p class="lead">Wine resmi fokus di <b>user-space</b> — menjalankan aplikasi Windows. Fork ini membuka
+       wilayah bawahnya: dukungan <b>USB passthrough</b> dan <b>SATA/ATA passthrough</b> di scope
+       <b>kernel/driver</b> Wine, diteruskan langsung ke hardware Linux. Aplikasi apa pun yang butuh
+       ngobrol langsung ke disk dan USB bisa jalan di sini. Rufus dan MPTool SSD? Itu baru contohnya.</p>
 
     <div class="cmdbox">
       <button class="copy" data-copy="cmd0">copy</button>
@@ -172,29 +176,31 @@
 
     <div class="heroshot">
       <img src="assets/rufus-gui.png" alt="Rufus di Linux: USB Lexar terdeteksi sebagai satu device, status READY">
-      <p class="cap">Rufus di Linux — USB terdeteksi <b>satu device yang benar</b>, status <b>READY</b>. Persis seperti di Windows.</p>
+      <p class="cap">Contoh — Rufus di Linux: USB terdeteksi <b>satu device yang benar</b>, status <b>READY</b>. Persis seperti di Windows.</p>
     </div>
   </div>
 </div>
 
 <section class="dark dots" id="bukti" style="padding-top:64px">
   <div class="wrap">
-    <p class="eyebrow">Buktinya</p>
-    <h2>Sudah terbukti jalan.</h2>
-    <p class="sub">Bukan gambar contoh — ini tangkapan layar dan hasil verifikasi dari komputer Linux yang sama.</p>
+    <p class="eyebrow">Contoh pemakaian</p>
+    <h2>Rufus &amp; MPTool itu contohnya.</h2>
+    <p class="sub">Yang utama adalah lapisan bawahnya — USB passthrough dan SATA passthrough di driver Wine.
+       Dua aplikasi ini contoh yang paling kelihatan, dengan tangkapan layar asli dari mesin yang sama.
+       Aplikasi lain yang memakai jalur disk/USB yang sama ikut terbantu.</p>
 
     <div class="numcards">
-      <div class="nc"><div class="no">01</div><h3>USB bootable jadi</h3>
-        <p>Rufus menyelesaikan flash FreeDOS dari nol: partisi dibuat, diformat, file disalin. Hasilnya terverifikasi dari Linux — MBR bootable, FAT32 berlabel MANTUL, file boot lengkap.</p></div>
-      <div class="nc"><div class="no">02</div><h3>SSD terdeteksi di MPTool</h3>
-        <p>MPTool resmi pabrik membuka daftar drive-nya dan menemukan SSD SM2259 — termasuk drive kosong tanpa partisi yang biasanya tidak terlihat oleh tool lain.</p></div>
-      <div class="nc"><div class="no">03</div><h3>Produksi selesai penuh</h3>
-        <p>Flash firmware produksi lewat MPTool selesai, buktinya tersimpan sebagai file <span style="font-family:var(--mono)">GoldISP.bin</span>, dan SSD-nya boot normal dengan firmware barunya.</p></div>
+      <div class="nc"><div class="no">01</div><h3>USB passthrough</h3>
+        <p>Di lapisan driver (<span style="font-family:var(--mono)">wineusb.sys</span> + pohon device USB ala Windows), aplikasi melihat dan membuka USB storage persis seperti di Windows. <b>Contoh terbukti:</b> Rufus menyelesaikan flash FreeDOS dari nol — partisi dibuat, diformat, file disalin — dan hasilnya terverifikasi dari host.</p></div>
+      <div class="nc"><div class="no">02</div><h3>SATA/ATA passthrough</h3>
+        <p>Perintah ATA/SCSI dari aplikasi diteruskan ke SG_IO Linux di lapisan driver (<span style="font-family:var(--mono)">mountmgr.sys</span>). <b>Contoh terbukti:</b> MPTool resmi pabrik memindai SSD SM2259 — termasuk drive kosong tanpa partisi yang biasanya tidak terlihat tool lain.</p></div>
+      <div class="nc"><div class="no">03</div><h3>Scope kernel, bukan tempelan</h3>
+        <p>Driver Wine sekarang menjawab IOCTL perangkat sungguhan — layout MBR/GPT asli, rescan sinkron, nomor PhysicalDrive untuk disk raw — bukan jawaban stub. Flash produksi lewat MPTool selesai penuh (<span style="font-family:var(--mono)">GoldISP.bin</span> tersimpan, SSD boot normal). Di situlah bedanya dengan Wine resmi.</p></div>
     </div>
 
     <div class="shotpanel">
       <img src="assets/mptool-gui.png" alt="MPTool resmi SMI di Linux: SSD terdeteksi Ready, kapasitas 114473 MB">
-      <p class="cap">MPTool resmi (SMI Mass Production Tool untuk SM2259XT) di Linux: SSD terdeteksi
+      <p class="cap">Contoh — MPTool resmi (SMI Mass Production Tool untuk SM2259XT) di Linux: SSD terdeteksi
          <b>Ready</b> — kapasitas <b>114473 MB</b>, serial <code>AA000000000000001177</code>, chip flash
          <code>Micron MT29F512G08EBLDE (B37R)</code>, firmware <code>ISP2259.bin</code> sudah terisi.
          Kolom serial terlihat terpotong karena jendela aplikasinya sedang sempit.</p>
@@ -220,11 +226,11 @@
           <pre id="cmd2">xhost +SI:localuser:root</pre></div>
       </div>
       <div class="step"><div class="no">03</div><h3>Jalankan</h3>
-        <p>Rufus — ganti path ke file Rufus kamu:</p>
+        <p>Contoh Rufus — ganti path ke file Rufus kamu:</p>
         <div class="cmdbox lightcmd"><button class="copy" data-copy="cmd3">copy</button>
           <pre id="cmd3">sudo env DISPLAY=:0 WINEPREFIX=/root/rufus-prefix WINEARCH=win64 \
   /opt/wine-patched/bin/wine /path/ke/rufus.exe</pre></div>
-        <p style="margin-top:16px">MPTool SSD — dari dalam folder MPTool-nya:</p>
+        <p style="margin-top:16px">Contoh MPTool SSD — dari dalam folder MPTool-nya:</p>
         <div class="cmdbox lightcmd"><button class="copy" data-copy="cmd4">copy</button>
           <pre id="cmd4">cd /path/ke/folder-MPTool-kamu
 sudo env DISPLAY=:0 WINEPREFIX=/root/mptool-prefix WINEARCH=win64 \
@@ -233,7 +239,7 @@ sudo env DISPLAY=:0 WINEPREFIX=/root/mptool-prefix WINEARCH=win64 \
     </div>
 
     <div class="danger">
-      <b>⚠ Jangan sampai salah pilih disk!</b>
+      <b><i class="fa-solid fa-triangle-exclamation faic"></i>Jangan sampai salah pilih disk!</b>
       <p>Selalu cek <b>nama dan serial drive</b> sebelum klik START/produksi, dan pilih <b>hanya</b> USB/SSD target yang memang mau diubah.
          Nomor urut drive bisa berubah antar-run — nama dan serial tidak. Jangan pernah memilih disk sistem yang berisi Linux kamu.</p>
     </div>
@@ -244,10 +250,10 @@ sudo env DISPLAY=:0 WINEPREFIX=/root/mptool-prefix WINEARCH=win64 \
   <div class="wrap">
     <p class="eyebrow">Cara pakai</p>
     <h2>Pelan-pelan, langkah demi langkah.</h2>
-    <p class="sub">Dua hal yang paling sering dilakukan orang dengan Wine Passthrough.</p>
+    <p class="sub">Dua contoh pemakaian yang paling sering diminta. Pola perintahnya sama untuk aplikasi sejenis lainnya.</p>
 
     <div class="twocol">
-      <div class="col"><h3>🔌 Bikin USB bootable — Rufus</h3>
+      <div class="col"><h3><i class="fa-brands fa-usb faic"></i>Contoh: bikin USB bootable (Rufus)</h3>
         <ol>
           <li>Colok flashdisk-nya. <b>Isinya akan terhapus semua</b> — backup dulu bila perlu.</li>
           <li>Jalankan Rufus dengan perintah Langkah 03 di atas.</li>
@@ -256,7 +262,7 @@ sudo env DISPLAY=:0 WINEPREFIX=/root/mptool-prefix WINEARCH=win64 \
           <li>Klik <b>START</b> → <b>OK</b>. Tunggu sampai selesai.</li>
           <li>Cabut flashdisk-nya. Selesai — sama seperti hasil Rufus di Windows.</li>
         </ol></div>
-      <div class="col"><h3>🛠 Flash SSD — MPTool resmi</h3>
+      <div class="col"><h3><i class="fa-solid fa-hard-drive faic"></i>Contoh: flash SSD (MPTool resmi)</h3>
         <ol>
           <li>Pasang SSD target-nya, jalankan MPTool dari foldernya (Langkah 03).</li>
           <li>Tunggu scan selesai. Pastikan <b>SSD target</b> yang terpilih — cek dari <b>serial number-nya</b>, bukan nomor urut port.</li>
@@ -271,6 +277,14 @@ sudo env DISPLAY=:0 WINEPREFIX=/root/mptool-prefix WINEARCH=win64 \
   <div class="wrap">
     <p class="eyebrow">Tanya jawab</p>
     <h2 style="margin-bottom:26px">Yang sering ditanyakan.</h2>
+
+    <details><summary>Rufus dan MPTool saja yang bisa dipakai?</summary>
+      <p>Tidak — keduanya hanya contoh. Wine resmi fokus di <b>user-space</b> (menjalankan aplikasi Windows).
+         Fork ini membuka wilayah bawahnya: dukungan <b>USB passthrough</b> dan <b>SATA/ATA passthrough</b>
+         di scope <b>kernel/driver</b> Wine (mountmgr.sys, wineusb.sys, ntoskrnl). Aplikasi Windows lain yang
+         membaca/menulis disk atau USB lewat jalur driver yang sama ikut jalan — beberapa tool sistem juga
+         sudah dicoba berjalan di atasnya. Implementasinya sendiri tetap berjalan sebagai driver Wine di Linux
+         (bukan modul kernel Linux), lalu diteruskan ke SG_IO/libusb.</p></details>
 
     <details><summary>Kenapa harus pakai sudo / root?</summary>
       <p>Aplikasi seperti MPTool dan Rufus perlu izin khusus untuk berbicara langsung ke hardware disk.
@@ -297,8 +311,10 @@ sudo env DISPLAY=:0 WINEPREFIX=/root/mptool-prefix WINEARCH=win64 \
          File MPTool-nya sendiri tetap pakai yang resmi dari pabrik SSD kamu — halaman ini hanya membuat
          Wine-nya mampu menjalankannya di Linux.</p></details>
 
-    <details class="tech"><summary>▸ detail teknis (untuk developer)</summary>
-      <p>Inti patch-nya: <code>IOCTL_ATA_PASS_THROUGH(_DIRECT)</code> dan <code>IOCTL_SCSI_PASS_THROUGH(_DIRECT)</code>
+    <details class="tech"><summary><i class="fa-solid fa-chevron-right faic"></i>detail teknis (untuk developer)</summary>
+      <p>Posisinya: Wine resmi menggarap user-space; fork ini menggarap scope kernel/driver-nya —
+         USB &amp; SATA passthrough di lapisan driver Wine. Inti patch-nya:
+         <code>IOCTL_ATA_PASS_THROUGH(_DIRECT)</code> dan <code>IOCTL_SCSI_PASS_THROUGH(_DIRECT)</code>
          diteruskan ke SG_IO Linux; mountmgr membaca layout MBR/GPT asli dan mendukung CREATE/DELETE/SET_LAYOUT;
          setupapi menyintesis topologi USB (hub → <code>&amp;MI_00</code> → <code>USBSTOR\DISK…</code>) seperti Windows;
          DLL fmifs baru mendelegasikan FormatEx ke mkfs host; disk whole tanpa partisi tetap mendapat nomor
@@ -318,6 +334,7 @@ sudo env DISPLAY=:0 WINEPREFIX=/root/mptool-prefix WINEARCH=win64 \
     </div>
     <p class="fine">Build <a href="https://github.com/kelvinzer0/wine/actions/runs/49205285139">CI run 49205285139</a> ·
       perubahan terakhir <a href="https://github.com/kelvinzer0/wine/commit/81600f1">commit 81600f1</a> ·
+      fokus fork ini di scope kernel/driver (USB &amp; SATA passthrough), Wine resmi fokus user-space ·
       Fork dari <a href="https://www.winehq.org">Wine</a> (LGPL-2.1).
       Rufus dan MPTool adalah program pemiliknya masing-masing.</p>
   </div>
