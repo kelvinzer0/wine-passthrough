@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wine Passthrough — USB &amp; SATA passthrough di lapisan driver Wine</title>
-<meta name="description" content="Dukungan USB passthrough dan SATA passthrough di scope kernel/driver Wine. Wine resmi fokus user-space; fork ini membuka lapisan drivernya — Rufus dan MPTool SSD adalah contohnya.">
+<title>Wine Passthrough: USB &amp; SATA passthrough di lapisan driver Wine</title>
+<meta name="description" content="Dukungan USB passthrough dan SATA passthrough di scope kernel/driver Wine. Wine resmi fokus user-space; fork ini membuka lapisan drivernya. Rufus dan MPTool SSD adalah contohnya.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -189,6 +189,8 @@
   summary:hover{color:var(--teald)}
   details p{color:var(--mute);margin:10px 0 2px;max-width:760px;font-size:16px}
   details.tech summary{color:var(--mute);font-weight:500;font-size:15.5px;font-family:var(--mono)}
+  details.tech summary .faic{transition:transform .25s}
+  details.tech[open] summary .faic{transform:rotate(90deg)}
   details.tech p{font-size:15px}
 
   /* ---------- footer / source (dark) ---------- */
@@ -303,10 +305,7 @@
   <div class="wrap">
     <p class="eyebrow" data-i18n="hero_eyebrow">USB &amp; SATA passthrough · scope kernel Wine</p>
     <h1 data-i18n="hero_h1">USB &amp; SATA passthrough,<br>di lapisan driver Wine.</h1>
-    <p class="lead" data-i18n="hero_lead">Wine resmi fokus di <b>user-space</b> — menjalankan aplikasi Windows. Fork ini membuka
-       wilayah bawahnya: dukungan <b>USB passthrough</b> dan <b>SATA/ATA passthrough</b> di scope
-       <b>kernel/driver</b> Wine, diteruskan langsung ke hardware Linux. Aplikasi apa pun yang butuh
-       ngobrol langsung ke disk dan USB bisa jalan di sini. Rufus dan MPTool SSD? Itu baru contohnya.</p>
+    <p class="lead" data-i18n="hero_lead">Wine resmi fokus di <b>user-space</b>: menjalankan aplikasi Windows. Fork ini membuka wilayah bawahnya: dukungan <b>USB passthrough</b> dan <b>SATA/ATA passthrough</b> di scope <b>kernel/driver</b> Wine, diteruskan langsung ke hardware Linux. Aplikasi apa pun yang butuh ngobrol langsung ke disk dan USB bisa jalan di sini. Rufus dan MPTool SSD? Itu baru contohnya.</p>
 
     <div class="cmdbox">
       <button class="copy" data-copy="cmd0">copy</button>
@@ -321,7 +320,7 @@
 
     <div class="heroshot">
       <img src="assets/rufus-gui.png" alt="Rufus di Linux: USB Lexar terdeteksi sebagai satu device, status READY">
-      <p class="cap" data-i18n="hero_cap">Contoh — Rufus di Linux: USB terdeteksi <b>satu device yang benar</b>, status <b>READY</b>. Persis seperti di Windows.</p>
+      <p class="cap" data-i18n="hero_cap">Contoh: Rufus di Linux. USB terdeteksi <b>satu device yang benar</b>, status <b>READY</b>. Persis seperti di Windows.</p>
     </div>
   </div>
 </div>
@@ -330,25 +329,20 @@
   <div class="wrap">
     <p class="eyebrow" data-i18n="proof_eyebrow">Contoh pemakaian</p>
     <h2 data-i18n="proof_h2">Rufus &amp; MPTool itu contohnya.</h2>
-    <p class="sub" data-i18n="proof_sub">Yang utama adalah lapisan bawahnya — USB passthrough dan SATA passthrough di driver Wine.
-       Dua aplikasi ini contoh yang paling kelihatan, dengan tangkapan layar asli dari mesin yang sama.
-       Aplikasi lain yang memakai jalur disk/USB yang sama ikut terbantu.</p>
+    <p class="sub" data-i18n="proof_sub">Yang utama adalah lapisan bawahnya: USB passthrough dan SATA passthrough di driver Wine. Dua aplikasi ini contoh yang paling kelihatan, dengan tangkapan layar asli dari mesin yang sama. Aplikasi lain yang memakai jalur disk/USB yang sama ikut terbantu.</p>
 
     <div class="numcards">
       <div class="nc"><div class="no">01</div><h3 data-i18n="proof_c1t">USB passthrough</h3>
-        <p data-i18n="proof_c1p">Di lapisan driver (<span style="font-family:var(--mono)">wineusb.sys</span> + pohon device USB ala Windows), aplikasi melihat dan membuka USB storage persis seperti di Windows. <b>Contoh terbukti:</b> Rufus menyelesaikan flash FreeDOS dari nol — partisi dibuat, diformat, file disalin — dan hasilnya terverifikasi dari host.</p></div>
+        <p data-i18n="proof_c1p">Di lapisan driver (<span style="font-family:var(--mono)">wineusb.sys</span> + pohon device USB ala Windows), aplikasi melihat dan membuka USB storage persis seperti di Windows. <b>Contoh terbukti:</b> Rufus menyelesaikan flash FreeDOS dari nol (partisi dibuat, diformat, file disalin) dan hasilnya terverifikasi dari host.</p></div>
       <div class="nc"><div class="no">02</div><h3 data-i18n="proof_c2t">SATA/ATA passthrough</h3>
-        <p data-i18n="proof_c2p">Perintah ATA/SCSI dari aplikasi diteruskan ke SG_IO Linux di lapisan driver (<span style="font-family:var(--mono)">mountmgr.sys</span>). <b>Contoh terbukti:</b> MPTool resmi pabrik memindai SSD SM2259 — termasuk drive kosong tanpa partisi yang biasanya tidak terlihat tool lain.</p></div>
+        <p data-i18n="proof_c2p">Perintah ATA/SCSI dari aplikasi diteruskan ke SG_IO Linux di lapisan driver (<span style="font-family:var(--mono)">mountmgr.sys</span>). <b>Contoh terbukti:</b> MPTool resmi pabrik memindai SSD SM2259, termasuk drive kosong tanpa partisi yang biasanya tidak terlihat tool lain.</p></div>
       <div class="nc"><div class="no">03</div><h3 data-i18n="proof_c3t">Scope kernel, bukan tempelan</h3>
-        <p data-i18n="proof_c3p">Driver Wine sekarang menjawab IOCTL perangkat sungguhan — layout MBR/GPT asli, rescan sinkron, nomor PhysicalDrive untuk disk raw — bukan jawaban stub. Flash produksi lewat MPTool selesai penuh (<span style="font-family:var(--mono)">GoldISP.bin</span> tersimpan, SSD boot normal). Di situlah bedanya dengan Wine resmi.</p></div>
+        <p data-i18n="proof_c3p">Driver Wine sekarang menjawab IOCTL perangkat sungguhan (layout MBR/GPT asli, rescan sinkron, nomor PhysicalDrive untuk disk raw), bukan jawaban stub. Flash produksi lewat MPTool selesai penuh (<span style="font-family:var(--mono)">GoldISP.bin</span> tersimpan, SSD boot normal sesudahnya). Di situlah bedanya dengan Wine resmi.</p></div>
     </div>
 
     <div class="shotpanel">
       <img src="assets/mptool-gui.png" alt="MPTool resmi SMI di Linux: SSD terdeteksi Ready, kapasitas 114473 MB">
-      <p class="cap" data-i18n="proof_cap">Contoh — MPTool resmi (SMI Mass Production Tool untuk SM2259XT) di Linux: SSD terdeteksi
-         <b>Ready</b> — kapasitas <b>114473 MB</b>, serial <code>AA000000000000001177</code>, chip flash
-         <code>Micron MT29F512G08EBLDE (B37R)</code>, firmware <code>ISP2259.bin</code> sudah terisi.
-         Kolom serial terlihat terpotong karena jendela aplikasinya sedang sempit.</p>
+      <p class="cap" data-i18n="proof_cap">Contoh: MPTool resmi (SMI Mass Production Tool untuk SM2259XT) di Linux. SSD terdeteksi <b>Ready</b> (kapasitas <b>114473 MB</b>, serial <code>AA000000000000001177</code>, chip flash <code>Micron MT29F512G08EBLDE (B37R)</code>, firmware <code>ISP2259.bin</code> sudah terisi). Kolom serial terlihat terpotong karena jendela aplikasinya sedang sempit.</p>
     </div>
   </div>
 </section>
@@ -361,7 +355,7 @@
 
     <div class="steps">
       <div class="step"><div class="no">01</div><h3 data-i18n="step1_t">Pasang</h3>
-        <p data-i18n="step1_p">Satu perintah ini mengunduh, memasang, dan merapikan sendiri — termasuk menghapus Wine bawaan distro yang bisa membingungkan (keduanya sama-sama tertulis “12.0-rc2”).</p>
+        <p data-i18n="step1_p">Satu perintah ini mengunduh, memasang, dan merapikan sendiri, termasuk menghapus Wine bawaan distro yang bisa membingungkan (keduanya sama-sama tertulis “12.0-rc2”).</p>
         <div class="cmdbox lightcmd"><button class="copy" data-copy="cmd1">copy</button>
           <pre id="cmd1">curl -fsSL https://kelvinzer0.github.io/wine-passthrough/install.sh | sudo bash</pre></div>
       </div>
@@ -371,11 +365,11 @@
           <pre id="cmd2">xhost +SI:localuser:root</pre></div>
       </div>
       <div class="step"><div class="no">03</div><h3 data-i18n="step3_t">Jalankan</h3>
-        <p data-i18n="step3_intro1">Contoh Rufus — ganti path ke file Rufus kamu:</p>
+        <p data-i18n="step3_intro1">Contoh Rufus (ganti path ke file Rufus kamu):</p>
         <div class="cmdbox lightcmd"><button class="copy" data-copy="cmd3">copy</button>
           <pre id="cmd3">sudo env DISPLAY=:0 WINEPREFIX=/root/rufus-prefix WINEARCH=win64 \
   /opt/wine-patched/bin/wine /path/ke/rufus.exe</pre></div>
-        <p style="margin-top:16px" data-i18n="step3_intro2">Contoh MPTool SSD — dari dalam folder MPTool-nya:</p>
+        <p style="margin-top:16px" data-i18n="step3_intro2">Contoh MPTool SSD (dari dalam folder MPTool-nya):</p>
         <div class="cmdbox lightcmd"><button class="copy" data-copy="cmd4">copy</button>
           <pre id="cmd4">cd /path/ke/folder-MPTool-kamu
 sudo env DISPLAY=:0 WINEPREFIX=/root/mptool-prefix WINEARCH=win64 \
@@ -385,8 +379,7 @@ sudo env DISPLAY=:0 WINEPREFIX=/root/mptool-prefix WINEARCH=win64 \
 
     <div class="danger">
       <b><i class="fa-solid fa-triangle-exclamation faic"></i><span data-i18n="danger_t">Jangan sampai salah pilih disk!</span></b>
-      <p data-i18n="danger_p">Selalu cek <b>nama dan serial drive</b> sebelum klik START/produksi, dan pilih <b>hanya</b> USB/SSD target yang memang mau diubah.
-         Nomor urut drive bisa berubah antar-run — nama dan serial tidak. Jangan pernah memilih disk sistem yang berisi Linux kamu.</p>
+      <p data-i18n="danger_p">Selalu cek <b>nama dan serial drive</b> sebelum klik START/produksi, dan pilih <b>hanya</b> USB/SSD target yang memang mau diubah. Nomor urut drive bisa berubah antar-run; nama dan serial tidak. Jangan pernah memilih disk sistem yang berisi Linux kamu.</p>
     </div>
   </div>
 </section>
@@ -400,17 +393,17 @@ sudo env DISPLAY=:0 WINEPREFIX=/root/mptool-prefix WINEARCH=win64 \
     <div class="twocol">
       <div class="col"><h3><i class="fa-brands fa-usb faic"></i><span data-i18n="cara_r_t">Contoh: bikin USB bootable (Rufus)</span></h3>
         <ol>
-          <li data-i18n="cara_r_1">Colok flashdisk-nya. <b>Isinya akan terhapus semua</b> — backup dulu bila perlu.</li>
+          <li data-i18n="cara_r_1">Colok flashdisk-nya. <b>Isinya akan terhapus semua</b>. Backup dulu bila perlu.</li>
           <li data-i18n="cara_r_2">Jalankan Rufus dengan perintah Langkah 03 di atas.</li>
           <li data-i18n="cara_r_3">Di bagian <b>Device</b>, pastikan flashdisk kamu yang terpilih <span style="color:var(--mute)">(cek labelnya, contoh: PRET)</span>.</li>
           <li data-i18n="cara_r_4">Klik <b>SELECT</b>, pilih file ISO yang mau dipakai.</li>
           <li data-i18n="cara_r_5">Klik <b>START</b> → <b>OK</b>. Tunggu sampai selesai.</li>
-          <li data-i18n="cara_r_6">Cabut flashdisk-nya. Selesai — sama seperti hasil Rufus di Windows.</li>
+          <li data-i18n="cara_r_6">Cabut flashdisk-nya. Selesai, sama seperti hasil Rufus di Windows.</li>
         </ol></div>
       <div class="col"><h3><i class="fa-solid fa-hard-drive faic"></i><span data-i18n="cara_m_t">Contoh: flash SSD (MPTool resmi)</span></h3>
         <ol>
           <li data-i18n="cara_m_1">Pasang SSD target-nya, jalankan MPTool dari foldernya (Langkah 03).</li>
-          <li data-i18n="cara_m_2">Tunggu scan selesai. Pastikan <b>SSD target</b> yang terpilih — cek dari <b>serial number-nya</b>, bukan nomor urut port.</li>
+          <li data-i18n="cara_m_2">Tunggu scan selesai. Pastikan <b>SSD target</b> yang terpilih: cek dari <b>serial number-nya</b>, bukan nomor urut port.</li>
           <li data-i18n="cara_m_3">Ikuti alur tombol produksi di MPTool sesuai panduan pabrik SSD kamu.</li>
           <li data-i18n="cara_m_4">Sesudah selesai, bukti hasil tersimpan di folder <span style="font-family:var(--mono)">Log file</span> milik MPTool. Lepas SSD-nya dengan aman.</li>
         </ol></div>
@@ -424,17 +417,10 @@ sudo env DISPLAY=:0 WINEPREFIX=/root/mptool-prefix WINEARCH=win64 \
     <h2 style="margin-bottom:26px" data-i18n="faq_h2">Yang sering ditanyakan.</h2>
 
     <details><summary data-i18n="faq1_s">Rufus dan MPTool saja yang bisa dipakai?</summary>
-      <p data-i18n="faq1_p">Tidak — keduanya hanya contoh. Wine resmi fokus di <b>user-space</b> (menjalankan aplikasi Windows).
-         Fork ini membuka wilayah bawahnya: dukungan <b>USB passthrough</b> dan <b>SATA/ATA passthrough</b>
-         di scope <b>kernel/driver</b> Wine (mountmgr.sys, wineusb.sys, ntoskrnl). Aplikasi Windows lain yang
-         membaca/menulis disk atau USB lewat jalur driver yang sama ikut jalan — beberapa tool sistem juga
-         sudah dicoba berjalan di atasnya. Implementasinya sendiri tetap berjalan sebagai driver Wine di Linux
-         (bukan modul kernel Linux), lalu diteruskan ke SG_IO/libusb.</p></details>
+      <p data-i18n="faq1_p">Tidak, keduanya hanya contoh. Wine resmi fokus di <b>user-space</b> (menjalankan aplikasi Windows). Fork ini membuka wilayah bawahnya: dukungan <b>USB passthrough</b> dan <b>SATA/ATA passthrough</b> di scope <b>kernel/driver</b> Wine (mountmgr.sys, wineusb.sys, ntoskrnl). Aplikasi Windows lain yang membaca/menulis disk atau USB lewat jalur driver yang sama ikut jalan; beberapa tool sistem juga sudah dicoba berjalan di atasnya. Implementasinya sendiri tetap berjalan sebagai driver Wine di Linux (bukan modul kernel Linux), lalu diteruskan ke SG_IO/libusb.</p></details>
 
     <details><summary data-i18n="faq2_s">Kenapa harus pakai sudo / root?</summary>
-      <p data-i18n="faq2_p">Aplikasi seperti MPTool dan Rufus perlu izin khusus untuk berbicara langsung ke hardware disk.
-         Di Linux, izin itu hanya diberikan ke program yang berjalan sebagai root. Karena itu perintahnya memakai
-         <code>sudo</code> dan folder khusus di <code>/root/</code> — itu normal, asalkan kamu selalu cek drive mana yang dipilih.</p></details>
+      <p data-i18n="faq2_p">Aplikasi seperti MPTool dan Rufus perlu izin khusus untuk berbicara langsung ke hardware disk. Di Linux, izin itu hanya diberikan ke program yang berjalan sebagai root. Karena itu perintahnya memakai <code>sudo</code> dan folder khusus di <code>/root/</code>. Itu normal, asalkan kamu selalu cek drive mana yang dipilih.</p></details>
 
     <details><summary data-i18n="faq3_s">Di komputer saya kok wine-nya ada dua?</summary>
       <p data-i18n="faq3_p">Beberapa distro menyertakan Wine bawaannya sendiri, dan versi Wine distro dan Wine Passthrough sama-sama
@@ -442,29 +428,16 @@ sudo env DISPLAY=:0 WINEPREFIX=/root/mptool-prefix WINEARCH=win64 \
          hanya Wine Passthrough, jadi <code>wine</code> sekarang selalu yang benar.</p></details>
 
     <details><summary data-i18n="faq4_s">Drive saya tidak muncul di daftar, bagaimana?</summary>
-      <p data-i18n="faq4_p">Cabut lalu colok ulang drive-nya, tunggu beberapa detik, tutup dan jalankan ulang aplikasinya.
-         Pastikan yang dijalankan perintah Langkah 03 dengan <code>/opt/wine-patched/bin/wine</code> —
-         bukan <code>wine</code> polos dari folder lain.</p></details>
+      <p data-i18n="faq4_p">Cabut lalu colok ulang drive-nya, tunggu beberapa detik, tutup dan jalankan ulang aplikasinya. Pastikan yang dijalankan perintah Langkah 03 dengan <code>/opt/wine-patched/bin/wine</code>, bukan <code>wine</code> polos dari folder lain.</p></details>
 
     <details><summary data-i18n="faq5_s">Apakah ini aman untuk disk sistem saya?</summary>
-      <p data-i18n="faq5_p">Wine Passthrough hanya meneruskan perintah aplikasi ke hardware; yang menentukan perubahan adalah tombol
-         yang kamu klik. Karena itu cek <b>nama/serial drive sebelum START</b>. Jangan pernah memilih disk yang
-         berisi sistem Linux kamu — biasanya yang paling besar, bukan USB, dan bukan SSD target.</p></details>
+      <p data-i18n="faq5_p">Wine Passthrough hanya meneruskan perintah aplikasi ke hardware; yang menentukan perubahan adalah tombol yang kamu klik. Karena itu cek <b>nama/serial drive sebelum START</b>. Jangan pernah memilih disk yang berisi sistem Linux kamu (biasanya yang paling besar, bukan USB, dan bukan SSD target).</p></details>
 
     <details><summary data-i18n="faq6_s">Komputer saya bisa pakai ini? Biayanya?</summary>
-      <p data-i18n="faq6_p">Bisa di Linux 64-bit dengan akses root (teruji di Arch Linux). Gratis dan terbuka.
-         File MPTool-nya sendiri tetap pakai yang resmi dari pabrik SSD kamu — halaman ini hanya membuat
-         Wine-nya mampu menjalankannya di Linux.</p></details>
+      <p data-i18n="faq6_p">Bisa di Linux 64-bit dengan akses root (teruji di Arch Linux). Gratis dan terbuka. File MPTool-nya sendiri tetap pakai yang resmi dari pabrik SSD kamu. Halaman ini hanya membuat Wine-nya mampu menjalankannya di Linux.</p></details>
 
     <details class="tech"><summary><i class="fa-solid fa-chevron-right faic"></i><span data-i18n="faq7_s">detail teknis (untuk developer)</span></summary>
-      <p data-i18n="faq7_p">Posisinya: Wine resmi menggarap user-space; fork ini menggarap scope kernel/driver-nya —
-         USB &amp; SATA passthrough di lapisan driver Wine. Inti patch-nya:
-         <code>IOCTL_ATA_PASS_THROUGH(_DIRECT)</code> dan <code>IOCTL_SCSI_PASS_THROUGH(_DIRECT)</code>
-         diteruskan ke SG_IO Linux; mountmgr membaca layout MBR/GPT asli dan mendukung CREATE/DELETE/SET_LAYOUT;
-         setupapi menyintesis topologi USB (hub → <code>&amp;MI_00</code> → <code>USBSTOR\DISK…</code>) seperti Windows;
-         DLL fmifs baru mendelegasikan FormatEx ke mkfs host; disk whole tanpa partisi tetap mendapat nomor
-         PhysicalDrive. Tidak ada serial/alamat device spesifik yang tertanam di kode — semuanya dibaca dari
-         hardware mesin pemakai.</p></details>
+      <p data-i18n="faq7_p">Inti patch-nya: <code>IOCTL_ATA_PASS_THROUGH(_DIRECT)</code> dan <code>IOCTL_SCSI_PASS_THROUGH(_DIRECT)</code> diteruskan ke SG_IO Linux; mountmgr membaca layout MBR/GPT asli dan mendukung CREATE/DELETE/SET_LAYOUT; setupapi menyintesis topologi USB (hub → <code>&amp;MI_00</code> → <code>USBSTOR\DISK…</code>) seperti Windows; DLL fmifs baru mendelegasikan FormatEx ke mkfs host; disk whole tanpa partisi tetap mendapat nomor PhysicalDrive. Tidak ada serial/alamat device spesifik yang tertanam di kode. Semuanya dibaca dari hardware mesin pemakai.</p></details>
   </div>
 </section>
 
