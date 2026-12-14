@@ -369,7 +369,7 @@ sudo bash install.sh</pre></div>
           <pre id="cmd1c">curl -fLO https://github.com/kelvinzer0/wine/releases/download/wine-passthrough-12.0-rc2.1/wine-patched.tar.gz
 sha256sum wine-patched.tar.gz   # c79d507ec881c72ba3e44bd65829c93629adb54e5ebe3939f24c94c1fe3313c7
 sudo tar -xzf wine-patched.tar.gz -C /
-sudo setcap cap_sys_rawio+eip /opt/wine-patched/bin/wine /opt/wine-patched/bin/wineserver</pre></div>
+sudo setcap cap_sys_rawio+eip "$(readlink -f /opt/wine-patched/bin/wine)"</pre></div>
       </div>
       <div class="step"><div class="no">02</div><h3 data-i18n="step2_t">Izinkan tampilan</h3>
         <p data-i18n="step2_p">Aplikasi berjalan sebagai root, jadi jendelanya perlu izin tampil sekali setiap komputer menyala:</p>

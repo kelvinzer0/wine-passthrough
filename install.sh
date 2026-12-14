@@ -61,7 +61,18 @@ echo "==> Memasang ke /opt/wine-patched (terisolasi, tidak menyentuh /usr/bin/wi
 tar -xzf "$tmp/wine-patched.tar.gz" -C /
 
 echo "==> CAP_SYS_RAWIO untuk SG_IO pass-through"
-setcap cap_sys_rawio+eip /opt/wine-patched/bin/wine /opt/wine-patched/bin/wineserver
+# Resolve symlinks: setcap only accepts regular files. Wine's bin/ entries
+# can be symlinks depending on how the build was packaged.
+for f in /opt/wine-patched/bin/wine /opt/wine-patched/bin/wineserver; do
+    real=$(readlink -f "$f")
+    setcap cap_sys_rawio+eip "$real" 2>/dev/null || setcap cap_sys_rawio+eip "$real" || true
+done
+getcap /opt/wine-patched/bin/wine /opt/wine-patched/bin/wineserver || true
+if ! getcap /opt/wine-patched/bin/wine 2>/dev/null | grep -q cap_sys_rawio; then
+    echo "error: gagal memberi CAP_SYS_RAWIO pada /opt/wine-patched/bin/wine" >&2
+    echo "       coba ulangi: sudo setcap cap_sys_rawio+eip $(readlink -f /opt/wine-patched/bin/wine)" >&2
+    exit 1
+fi
 
 if [ "$LINK" -eq 1 ]; then
     echo "==> Menautkan /usr/local/bin/wine{,server} (diminta lewat --link)"
