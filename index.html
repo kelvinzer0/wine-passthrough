@@ -379,15 +379,13 @@ sudo setcap cap_sys_rawio+eip "$(readlink -f /opt/wine-patched/bin/wine)"</pre><
           <pre id="cmd2">xhost +SI:localuser:root</pre></div>
       </div>
       <div class="step"><div class="no">03</div><h3 data-i18n="step3_t">Jalankan</h3>
-        <p data-i18n="step3_intro1">Contoh Rufus (ganti path ke file Rufus kamu):</p>
+        <p data-i18n="step3_intro1">Tidak perlu perintah manual: double-click file .exe Rufus langsung dari file manager.</p>
         <div class="cmdbox lightcmd"><button class="copy" data-copy="cmd3">copy</button>
-          <pre id="cmd3">sudo env DISPLAY=:0 WINEPREFIX=/root/rufus-prefix WINEARCH=win64 \
-  /opt/wine-patched/bin/wine /path/ke/rufus.exe</pre></div>
-        <p style="margin-top:16px" data-i18n="step3_intro2">Contoh MPTool SSD (dari dalam folder MPTool-nya):</p>
-        <div class="cmdbox lightcmd"><button class="copy" data-copy="cmd4">copy</button>
-          <pre id="cmd4">cd /path/ke/folder-MPTool-kamu
-sudo env DISPLAY=:0 WINEPREFIX=/root/mptool-prefix WINEARCH=win64 \
-  /opt/wine-patched/bin/wine SM2259XTMPToolU0715C.exe</pre></div>
+          <pre id="cmd3">wine-passthrough /path/ke/rufus.exe</pre></div>
+        <p style="margin-top:16px" data-i18n="step3_intro2">Sama untuk MPTool SSD: buka file .exe-nya langsung dari foldernya. Prefix yang benar dipilih otomatis, dan shortcut hasil installer muncul di daftar aplikasi Linux.</p>
+        <details style="margin-top:12px"><summary>Manual (bila perlu)</summary>
+          <pre>sudo env DISPLAY=:0 WINEPREFIX=/root/rufus-prefix WINEARCH=win64 /opt/wine-patched/bin/wine /path/ke/rufus.exe</pre>
+        </details>
       </div>
     </div>
 
@@ -408,7 +406,7 @@ sudo env DISPLAY=:0 WINEPREFIX=/root/mptool-prefix WINEARCH=win64 \
       <div class="col"><h3><i class="fa-brands fa-usb faic"></i><span data-i18n="cara_r_t">Contoh: bikin USB bootable (Rufus)</span></h3>
         <ol>
           <li data-i18n="cara_r_1">Colok flashdisk-nya. <b>Isinya akan terhapus semua</b>. Backup dulu bila perlu.</li>
-          <li data-i18n="cara_r_2">Jalankan Rufus dengan perintah Langkah 03 di atas.</li>
+          <li data-i18n="cara_r_2">Buka Rufus dari file .exe-nya langsung (Langkah 03).</li>
           <li data-i18n="cara_r_3">Di bagian <b>Device</b>, pastikan flashdisk kamu yang terpilih <span style="color:var(--mute)">(cek labelnya, contoh: PRET)</span>.</li>
           <li data-i18n="cara_r_4">Klik <b>SELECT</b>, pilih file ISO yang mau dipakai.</li>
           <li data-i18n="cara_r_5">Klik <b>START</b> → <b>OK</b>. Tunggu sampai selesai.</li>
@@ -416,7 +414,7 @@ sudo env DISPLAY=:0 WINEPREFIX=/root/mptool-prefix WINEARCH=win64 \
         </ol></div>
       <div class="col"><h3><i class="fa-solid fa-hard-drive faic"></i><span data-i18n="cara_m_t">Contoh: flash SSD (MPTool resmi)</span></h3>
         <ol>
-          <li data-i18n="cara_m_1">Pasang SSD target-nya, jalankan MPTool dari foldernya (Langkah 03).</li>
+          <li data-i18n="cara_m_1">Pasang SSD target-nya, lalu buka MPTool dari file .exe-nya (Langkah 03).</li>
           <li data-i18n="cara_m_2">Tunggu scan selesai. Pastikan <b>SSD target</b> yang terpilih: cek dari <b>serial number-nya</b>, bukan nomor urut port.</li>
           <li data-i18n="cara_m_3">Ikuti alur tombol produksi di MPTool sesuai panduan pabrik SSD kamu.</li>
           <li data-i18n="cara_m_4">Sesudah selesai, bukti hasil tersimpan di folder <span style="font-family:var(--mono)">Log file</span> milik MPTool. Lepas SSD-nya dengan aman.</li>

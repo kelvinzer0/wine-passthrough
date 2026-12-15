@@ -10,7 +10,8 @@
 #   --no-link              jangan buat symlink /usr/local/bin/wine{,server} (default: dibuat)
 #   --tarball <file>       pakai tarball lokal (unduhan dilewati bila SHA256 cocok)
 #   --no-cache             paksa unduh ulang, abaikan cache
-#   --exe-assoc            daftarkan .exe ke Wine Passthrough (binfmt_misc + desktop)
+#   --exe-assoc            daftarkan .exe ke Wine Passthrough (default; double-click langsung jalan)
+#   --no-exe-assoc         jangan daftarkan .exe / jangan pasang helper shortcut
 #   --shortcuts            seperti --exe-assoc, plus buat entri app list untuk
 #                          setiap .exe di ~/Downloads dan ~/Desktop pengguna
 #   --sync-shortcuts       seperti --exe-assoc, plus sinkronkan shortcut .lnk
@@ -41,7 +42,7 @@ fi
 REMOVE_DISTRO_WINE=0
 LINK=1
 NO_CACHE=0
-EXE_ASSOC=0
+EXE_ASSOC=1
 SHORTCUTS=0
 SYNC_SHORTCUTS=0
 TARBALL=""
@@ -52,6 +53,7 @@ while [ $# -gt 0 ]; do
         --no-link) LINK=0 ;;
         --no-cache) NO_CACHE=1 ;;
         --exe-assoc) EXE_ASSOC=1 ;;
+        --no-exe-assoc) EXE_ASSOC=0 ;;
         --shortcuts) EXE_ASSOC=1; SHORTCUTS=1 ;;
         --sync-shortcuts) EXE_ASSOC=1; SYNC_SHORTCUTS=1 ;;
         --tarball)
@@ -809,10 +811,11 @@ else
 fi
 
 echo ""
-echo "Selesai. Langkah berikutnya:"
+echo "Selesai. Cara pakai: double-click file .exe langsung dari file manager,"
+echo "atau cari shortcut-nya di daftar aplikasi Linux setelah installer dijalankan."
+echo "  Prefix dipilih otomatis dari /etc/wine-passthrough/prefixes.conf (default /root/.wine)."
 echo "  xhost +SI:localuser:root   # sekali per boot, untuk GUI root"
-echo "  sudo env WINEPREFIX=/root/rufus-prefix WINEARCH=win64 /opt/wine-patched/bin/wineboot --init"
-echo "  sudo env DISPLAY=:0 WINEPREFIX=/root/rufus-prefix WINEARCH=win64 /opt/wine-patched/bin/wine /path/ke/rufus.exe"
+echo "  Manual bila perlu: wine-passthrough /path/ke/aplikasi.exe"
 echo "Selalu identifikasi drive target dari serial sebelum START/produksi."
 echo "Prefix lama: salinan driver di dalam prefix tidak ikut terupdate otomatis."
 echo "  Refresh dengan: sudo env WINEPREFIX=/path/prefix /opt/wine-patched/bin/wineboot --update"
