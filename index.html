@@ -123,7 +123,7 @@
   .btn.teal:hover{background:var(--teall)}
   .btn.ghost{background:transparent;color:#d7e5e8;box-shadow:inset 0 0 0 1px #33525c}
   .btn.ghost:hover{color:#fff;box-shadow:inset 0 0 0 1px var(--teal)}
-  .cmdbox{position:relative;max-width:880px;margin:0 0 14px}
+  .cmdbox{position:relative;width:100%;max-width:880px;margin:0 0 14px}
   .cmdbox pre{background:var(--ink2);border-left:3px solid var(--teal);color:#e8f4f6;
     padding:16px 100px 16px 18px;overflow-x:auto;font-size:15px;line-height:1.55;margin:0;white-space:pre}
   .cmdbox .prompt{color:var(--teal)}
@@ -170,6 +170,7 @@
     padding:14px 74px 14px 16px;font-size:14px}
   .cmdbox.lightcmd .copy{color:#7d97a0;background:var(--ink)}
   .cmdbox.lightcmd .copy:hover{color:#fff}
+  .cmdbox.wraplines pre{width:100%;box-sizing:border-box;white-space:pre-wrap;word-break:break-all}
   .danger{border:1px solid var(--line);border-left:4px solid var(--org);background:#fff7ec;
     padding:20px 24px;margin-top:26px}
   .danger b{color:#9a4a00}
@@ -355,17 +356,17 @@
 
     <div class="steps">
       <div class="step"><div class="no">01</div><h3 data-i18n="step1_t">Pasang</h3>
-        <p data-i18n="step1_p">Satu perintah ini mengunduh rilis resmi, memverifikasi SHA256-nya, lalu memasang ke <code>/opt/wine-patched</code>. Wine bawaan distro tidak disentuh, dan symlink sistem hanya dibuat jika kamu minta.</p>
-        <div class="cmdbox lightcmd"><button class="copy" data-copy="cmd1">copy</button>
+        <p data-i18n="step1_p">Satu perintah ini mengunduh rilis resmi, memverifikasi SHA256-nya, lalu memasang ke <code>/opt/wine-patched</code>. Wine bawaan distro tidak disentuh. File .exe langsung bisa dibuka dari file manager (double-click), symlink <code>wine</code> dibuat default, dan shortcut installer muncul di daftar aplikasi Linux.</p>
+        <div class="cmdbox lightcmd wraplines"><button class="copy" data-copy="cmd1">copy</button>
           <pre id="cmd1">curl -fsSL https://kelvinzer0.github.io/wine-passthrough/install.sh | sudo bash</pre></div>
         <p style="margin-top:18px" data-i18n="inst_alt_t"><b>Ingin memeriksa dulu?</b></p>
         <p data-i18n="inst_alt_p">Tidak suka menjalankan skrip dari internet sebagai root? Unduh, baca, baru jalankan. Tidak ada paket sistem yang dihapus tanpa izin eksplisit.</p>
-        <div class="cmdbox lightcmd"><button class="copy" data-copy="cmd1b">copy</button>
+        <div class="cmdbox lightcmd wraplines"><button class="copy" data-copy="cmd1b">copy</button>
           <pre id="cmd1b">curl -fsSLO https://kelvinzer0.github.io/wine-passthrough/install.sh
 less install.sh
 sudo bash install.sh</pre></div>
         <p style="margin-top:14px" data-i18n="inst_manual_p">Atau ekstrak rilisnya sendiri secara manual:</p>
-        <div class="cmdbox lightcmd"><button class="copy" data-copy="cmd1c">copy</button>
+        <div class="cmdbox lightcmd wraplines"><button class="copy" data-copy="cmd1c">copy</button>
           <pre id="cmd1c">curl -fLO https://github.com/kelvinzer0/wine/releases/download/wine-passthrough-12.0-rc2.2/wine-patched.tar.gz
 sha256sum wine-patched.tar.gz   # c79d507ec881c72ba3e44bd65829c93629adb54e5ebe3939f24c94c1fe3313c7
 sudo tar -xzf wine-patched.tar.gz -C /
@@ -380,11 +381,12 @@ sudo setcap cap_sys_rawio+eip "$(readlink -f /opt/wine-patched/bin/wine)"</pre><
       </div>
       <div class="step"><div class="no">03</div><h3 data-i18n="step3_t">Jalankan</h3>
         <p data-i18n="step3_intro1">Tidak perlu perintah manual: double-click file .exe Rufus langsung dari file manager.</p>
-        <div class="cmdbox lightcmd"><button class="copy" data-copy="cmd3">copy</button>
+        <div class="cmdbox lightcmd wraplines"><button class="copy" data-copy="cmd3">copy</button>
           <pre id="cmd3">wine-passthrough /path/ke/rufus.exe</pre></div>
         <p style="margin-top:16px" data-i18n="step3_intro2">Sama untuk MPTool SSD: buka file .exe-nya langsung dari foldernya. Prefix yang benar dipilih otomatis, dan shortcut hasil installer muncul di daftar aplikasi Linux.</p>
-        <details style="margin-top:12px"><summary>Manual (bila perlu)</summary>
-          <pre>sudo env DISPLAY=:0 WINEPREFIX=/root/rufus-prefix WINEARCH=win64 /opt/wine-patched/bin/wine /path/ke/rufus.exe</pre>
+        <details style="margin-top:12px"><summary data-i18n="step3_manual">Manual (bila perlu)</summary>
+          <div class="cmdbox lightcmd wraplines" style="margin-top:10px"><button class="copy" data-copy="cmd4m">copy</button>
+          <pre id="cmd4m">sudo env DISPLAY=:0 WINEPREFIX=/root/rufus-prefix WINEARCH=win64 /opt/wine-patched/bin/wine /path/ke/rufus.exe</pre></div>
         </details>
       </div>
     </div>
