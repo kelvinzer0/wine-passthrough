@@ -360,112 +360,9 @@
     .rv{opacity:1;transform:none;transition:none}
     .hero .eyebrow,.hero h1,.hero .lead,.hero .cmdbox,.hero .btnrow{animation:none}
   }
-  /* mascot */
-  .mascotwrap{display:flex;justify-content:center;margin:30px 0 4px}
-  .mascot{width:min(330px,72vw);height:auto;overflow:visible}
-  .mascot.mini{width:132px}
-  .mascotmini{text-align:center;margin:2px 0 16px;transform:rotate(3deg)}
-  .mascot .bob{animation:bob 3s ease-in-out infinite}
-  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-  .mascot .blink{transform-box:fill-box;transform-origin:center;animation:blinkEye 4.4s infinite}
-  @keyframes blinkEye{0%,91%,100%{transform:scaleY(1)}94.5%{transform:scaleY(.12)}}
-  .mascot .heart{transform-box:fill-box;transform-origin:center;animation:pulseHeart 1.6s ease-in-out infinite}
-  @keyframes pulseHeart{0%,100%{transform:scale(1)}30%{transform:scale(1.18)}45%{transform:scale(1.05)}}
-  .mascot .buddy{animation:floaty 3.8s ease-in-out infinite}
-  @keyframes waveArm{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-22deg)}}
-  .mascot .foot-r{transform-box:fill-box;transform-origin:50% 0%;animation:tapFoot 1.2s ease-in-out infinite}
-  @keyframes tapFoot{0%,100%{transform:rotate(0deg)}50%{transform:rotate(9deg)}}
-  .mascot .ant-ball{animation:antBob 2s ease-in-out infinite}
-  @keyframes antBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-  .mascot .shadow-el{transform-box:fill-box;transform-origin:center;animation:shadPulse 3s ease-in-out infinite}
-  @keyframes shadPulse{0%,100%{transform:scaleX(1);opacity:.35}50%{transform:scaleX(.86);opacity:.22}}
-  .mascot .spark{transform-box:fill-box;transform-origin:center;animation:floaty 3.4s ease-in-out infinite}
-  .mascot .spark.b{animation-delay:.7s}
-  .mascot .spark.c{animation-delay:1.4s}
-  @keyframes floaty{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-10px) rotate(14deg)}}
-  @media (prefers-reduced-motion: reduce){
-    .mascot .bob,.mascot .eye,.mascot .heart,.mascot .arm-wave,.mascot .foot-r,.mascot .ant-ball,.mascot .shadow-el,.mascot .spark{animation:none}
-  }
-  .mascotwrap,.mascotmini{position:relative}
-  .mascot{cursor:pointer}
-  .mascot-bubble{position:absolute;top:-14px;right:6%;z-index:5;background:#fff;color:#111;border:3px solid #111;box-shadow:5px 5px 0 #111;padding:8px 12px;font-weight:700;font-size:15px;pointer-events:none;animation:bubblePop .28s cubic-bezier(.2,.9,.3,1.4) both}
-  .mascot-bubble::after{content:"";position:absolute;left:22px;bottom:-11px;width:16px;height:16px;background:#fff;border-right:3px solid #111;border-bottom:3px solid #111;transform:rotate(45deg)}
-  @keyframes bubblePop{from{opacity:0;transform:translateY(10px) scale(.8)}to{opacity:1;transform:none}}
-  .burst-star{position:fixed;width:18px;height:18px;margin:-9px 0 0 -9px;background:var(--teal);border:2px solid #111;pointer-events:none;z-index:999;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="botSym" viewBox="0 0 320 360">          <ellipse class="shadow-el" cx="160" cy="344" rx="84" ry="12" fill="#FF5D8F" opacity="0.3"/>
-          <g class="bob">
-            <rect x="54" y="106" width="20" height="42" rx="9" fill="#4D96FF" stroke="#111" stroke-width="5"/>
-            <rect x="246" y="106" width="20" height="42" rx="9" fill="#4D96FF" stroke="#111" stroke-width="5"/>
-            <rect x="112" y="288" width="20" height="36" fill="#232323"/>
-            <rect x="98" y="320" width="48" height="20" rx="10" fill="#FFD02E" stroke="#111" stroke-width="5"/>
-            <rect x="101" y="334" width="42" height="6" rx="3" fill="#111"/>
-            <g class="foot-r">
-              <rect x="188" y="288" width="20" height="36" fill="#232323"/>
-              <rect x="180" y="320" width="48" height="20" rx="10" fill="#FF5D8F" stroke="#111" stroke-width="5"/>
-              <rect x="183" y="334" width="42" height="6" rx="3" fill="#111"/>
-            </g>
-            <rect x="84" y="192" width="152" height="100" rx="18" fill="#4D96FF" stroke="#111" stroke-width="6"/>
-            <path d="M138 206 L182 206 L196 292 L124 292 Z" fill="#FFF6E0"/>
-            <path class="heart" d="M160 252 C148 240 136 232 136 222 C136 213 143 208 151 208 C156 208 160 211 160 215 C160 211 164 208 169 208 C177 208 184 213 184 222 C184 232 172 240 160 252 Z" fill="#E5383B" stroke="#111" stroke-width="3"/>
-            <rect x="90" y="270" width="140" height="20" rx="6" fill="#111"/>
-            <rect x="146" y="273" width="28" height="14" rx="4" fill="#FFD02E" stroke="#111" stroke-width="3"/>
-            <rect x="156" y="278" width="8" height="5" rx="1" fill="#111"/>
-            <g class="arm-l" transform="translate(88 214)">
-              <rect x="-38" y="-8" width="42" height="17" rx="8" fill="#4D96FF" stroke="#111" stroke-width="5"/>
-              <circle cx="-40" cy="0" r="10" fill="#FFF6E0" stroke="#111" stroke-width="5"/>
-              <g transform="rotate(-18 -40 0)">
-                <rect x="-68" y="-7" width="32" height="14" rx="7" fill="#FFF6E0" stroke="#111" stroke-width="5"/>
-              </g>
-              <circle cx="-70" cy="-10" r="11" fill="#FFF6E0" stroke="#111" stroke-width="5"/>
-              <g transform="translate(-84 4) rotate(-8)">
-                <rect x="0" y="0" width="46" height="32" rx="5" fill="#121212" stroke="#111" stroke-width="4"/>
-                <rect x="6" y="8" width="22" height="7" rx="2" fill="#FFD02E"/>
-                <rect x="6" y="19" width="34" height="3" fill="#FFF3D6"/>
-                <rect x="46" y="4" width="5" height="6" fill="#FFD02E"/>
-                <rect x="46" y="13" width="5" height="6" fill="#FFD02E"/>
-                <rect x="46" y="22" width="5" height="6" fill="#FFD02E"/>
-              </g>
-            </g>
-            <rect x="148" y="178" width="24" height="18" fill="#111"/>
-            <g class="headtilt">
-              <line x1="160" y1="58" x2="160" y2="24" stroke="#111" stroke-width="6" stroke-linecap="round"/>
-              <circle class="ant-ball" cx="160" cy="18" r="12" fill="#FF5D8F" stroke="#111" stroke-width="5"/>
-              <rect x="72" y="58" width="176" height="122" rx="26" fill="#FFF6E0"/>
-              <path d="M72 86 V80 Q72 58 94 58 H226 Q248 58 248 80 V86 Z" fill="#FF5D8F"/>
-              <rect x="72" y="58" width="176" height="122" rx="26" fill="none" stroke="#111" stroke-width="6"/>
-              <g transform="rotate(14 216 52)"><rect x="202" y="44" width="28" height="17" rx="3" fill="#C7CDD1" stroke="#111" stroke-width="4"/><rect x="208" y="49" width="16" height="7" rx="2" fill="#111"/></g>
-              <rect x="96" y="88" width="128" height="74" rx="16" fill="#101820" stroke="#111" stroke-width="5"/>
-              <g class="blink"><rect x="116" y="102" width="24" height="30" rx="12" fill="#FFF6E0"/><g class="pupil"><circle cx="128" cy="119" r="6.5" fill="#101820"/><circle cx="130.5" cy="116.5" r="2" fill="#fff"/></g></g>
-              <g class="blink"><rect x="180" y="102" width="24" height="30" rx="12" fill="#FFF6E0"/><g class="pupil"><circle cx="192" cy="119" r="6.5" fill="#101820"/><circle cx="194.5" cy="116.5" r="2" fill="#fff"/></g></g>
-              <path d="M138 140 Q160 156 182 140" fill="none" stroke="#FF5D8F" stroke-width="6" stroke-linecap="round"/>
-              <circle cx="106" cy="136" r="7" fill="#FF5D8F"/>
-              <circle cx="214" cy="136" r="7" fill="#FF5D8F"/>
-            </g>
-            <g class="arm-r" transform="translate(232 214)">
-              <rect x="-8" y="-46" width="17" height="48" rx="8" fill="#4D96FF" stroke="#111" stroke-width="5"/>
-              <circle cx="2" cy="-44" r="9" fill="#FFF6E0" stroke="#111" stroke-width="5"/>
-              <g class="fore-r" transform="translate(2 -44)">
-                <rect x="-14" y="-34" width="15" height="36" rx="7" fill="#FFF6E0" stroke="#111" stroke-width="5"/>
-                <circle cx="-6" cy="-40" r="12" fill="#FFF6E0" stroke="#111" stroke-width="5"/>
-                <path d="M-13 -47 L-13 -54 M-6 -50 L-6 -58 M1 -47 L1 -54" stroke="#111" stroke-width="3" stroke-linecap="round" fill="none"/>
-              </g>
-            </g>
-          </g>
-          <g transform="translate(284 96)"><g class="buddy">
-            <rect x="-6" y="-32" width="12" height="12" rx="2" fill="#C7CDD1" stroke="#111" stroke-width="3"/>
-            <rect x="-10" y="-20" width="20" height="44" rx="7" fill="#FFD02E" stroke="#111" stroke-width="4"/>
-            <circle cx="-4.5" cy="-8" r="2.2" fill="#111"/>
-            <circle cx="4.5" cy="-8" r="2.2" fill="#111"/>
-            <path d="M-5 0 Q0 4 5 0" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round"/>
-            <path d="M-10 12 H10" stroke="#111" stroke-width="3"/>
-          </g></g>
-          <g transform="translate(36 84)"><path class="spark a" d="M0 -15 L3.5 -3.5 L15 0 L3.5 3.5 L0 15 L-3.5 3.5 L-15 0 L-3.5 -3.5 Z" fill="#4D96FF" stroke="#111" stroke-width="3"/></g>
-          <g transform="translate(292 196) scale(0.85)"><path class="spark b" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3 Z" fill="#FFD02E" stroke="#111" stroke-width="3"/></g>
-          <g transform="translate(34 250) scale(0.9)"><path class="spark c" d="M0 -15 L3.5 -3.5 L15 0 L3.5 3.5 L0 15 L-3.5 3.5 L-15 0 L-3.5 -3.5 Z" fill="#FF5D8F" stroke="#111" stroke-width="3"/></g>
-</symbol></defs></svg>
 
 <div class="scrollprog" id="scrollProg" aria-hidden="true"></div>
 
@@ -520,8 +417,6 @@
       <a class="btn teal" href="https://github.com/kelvinzer0/wine/releases/download/wine-passthrough-12.0-rc2.2/wine-patched.tar.gz" data-i18n="hero_btn_dl">Unduh Wine Passthrough</a>
       <a class="btn ghost" href="https://github.com/kelvinzer0/wine" data-i18n="hero_btn_src">Kode sumber</a>
     </div>
-
-    <div class="mascotwrap"><svg class="mascot" viewBox="0 0 320 360" role="img" aria-label="Maskot robot USB Wine Passthrough"><use href="#botSym"/></svg></div>
       <div class="heroshot">
       <img src="assets/rufus-gui.png" alt="Rufus di Linux: USB Lexar terdeteksi sebagai satu device, status READY">
       <p class="cap" data-i18n="hero_cap">Contoh: Rufus di Linux. USB terdeteksi <b>satu device yang benar</b>, status <b>READY</b>. Persis seperti di Windows.</p>
@@ -557,8 +452,6 @@
     <p class="eyebrow" data-i18n="inst_eyebrow">Install</p>
     <h2 data-i18n="inst_h2">Tiga langkah, selesai.</h2>
     <p class="sub" data-i18n="inst_sub">Butuh komputer Linux 64-bit dengan akses root/sudo. Perintah di bawah bisa langsung di-copy.</p>
-
-    <div class="mascotmini"><svg class="mascot mini" viewBox="0 0 320 360" aria-hidden="true"><use href="#botSym"/></svg></div>
       <div class="steps">
       <div class="step"><div class="no">01</div><h3 data-i18n="step1_t">Pasang</h3>
         <p data-i18n="step1_p">Satu perintah ini mengunduh rilis resmi, memverifikasi SHA256-nya, lalu memasang ke <code>/opt/wine-patched</code>. Wine bawaan distro tidak disentuh. File .exe langsung bisa dibuka dari file manager (double-click), symlink <code>wine</code> dibuat default, dan shortcut installer muncul di daftar aplikasi Linux.</p>
@@ -796,124 +689,5 @@ document.querySelectorAll('.copy').forEach(function(btn){
 })();
 </script>
 
-<script>
-(function(){
-  var mascots=[].slice.call(document.querySelectorAll('.mascot'));
-  if(!mascots.length) return;
-  var reducing=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var sym=document.getElementById('botSym');
-  var pupils=sym?sym.querySelectorAll('.pupil'):[];
-  var headTilt=sym?sym.querySelector('.headtilt'):null;
-  var armR=sym?sym.querySelector('.arm-r'):null;
-  var foreR=sym?sym.querySelector('.fore-r'):null;
-  var armL=sym?sym.querySelector('.arm-l'):null;
-  var pointer={x:innerWidth/2,y:innerHeight/2};
-  var prevPointer={x:pointer.x,y:pointer.y};
-  var fast=0;
-  addEventListener('pointermove',function(e){pointer.x=e.clientX;pointer.y=e.clientY;},{passive:true});
-  var COLORS=['#FFD02E','#FF5D8F','#4D96FF','#7BE0A3'];
-  function baseRot(m){return m.classList.contains('mini')?' rotate(3deg)':'';}
-  var states=mascots.map(function(){return{x:0,y:0,vx:0,vy:0};});
-  var eyeSt={x:0,y:0,vx:0,vy:0};
-  function tick(now){
-    var inst=Math.hypot(pointer.x-prevPointer.x,pointer.y-prevPointer.y);
-    prevPointer.x=pointer.x; prevPointer.y=pointer.y;
-    fast=fast*0.88+inst*0.12;
-    var dx0=0, dy0=0;
-    mascots.forEach(function(m,i){
-      var r=m.getBoundingClientRect();
-      if(r.bottom<0||r.top>innerHeight) return;
-      var cx=r.left+r.width/2, cy=r.top+r.height/2;
-      var dx=Math.max(-1,Math.min(1,(pointer.x-cx)/420));
-      var dy=Math.max(-1,Math.min(1,(pointer.y-cy)/420));
-      if(i===0){dx0=dx;dy0=dy;}
-      var st=states[i];
-      st.vx=(st.vx+(dx*10-st.x)*0.07)*0.82;
-      st.vy=(st.vy+(dy*6-st.y)*0.07)*0.82;
-      st.x+=st.vx; st.y+=st.vy;
-      m.style.transform='translate('+st.x+'px,'+st.y+'px) rotate('+(st.x*0.22)+'deg)'+baseRot(m);
-    });
-    // Rig (SVG attribute transforms on the symbol's own groups, so every
-    // <use> instance inherits the pose): pupils track with their own
-    // faster spring, head tilts from the body spring, right arm waves
-    // with speed-reactive amplitude and a lagging elbow, left arm sways.
-    eyeSt.vx=(eyeSt.vx+(dx0*5-eyeSt.x)*0.18)*0.75;
-    eyeSt.vy=(eyeSt.vy+(dy0*3-eyeSt.y)*0.18)*0.75;
-    eyeSt.x+=eyeSt.vx; eyeSt.y+=eyeSt.vy;
-    pupils.forEach(function(p){p.setAttribute('transform','translate('+eyeSt.x.toFixed(2)+' '+eyeSt.y.toFixed(2)+')');});
-    var st0=states[0]||{x:0};
-    if(headTilt) headTilt.setAttribute('transform','rotate('+(st0.x*0.35).toFixed(2)+' 160 182)');
-    if(armR){
-      var speed=1+Math.min(fast*0.02,2.2);
-      var amp=14+Math.min(fast*0.35,20);
-      var ang=Math.sin(now*0.006*speed)*amp;
-      armR.setAttribute('transform','translate(232 214) rotate('+ang.toFixed(2)+')');
-      if(foreR){
-        var fa=-ang*0.55+Math.sin(now*0.011*speed+0.6)*8;
-        foreR.setAttribute('transform','translate(2 -44) rotate('+fa.toFixed(2)+')');
-      }
-    }
-    if(armL) armL.setAttribute('transform','translate(88 214) rotate('+(Math.sin(now*0.0016)*4).toFixed(2)+')');
-    requestAnimationFrame(tick);
-  }
-  if(!reducing) requestAnimationFrame(tick);
-  var LINES={
-    id:['Halo! Aku Passy!','USB terdeteksi!','Siap passthrough!','Jangan salah pilih disk ya!','Klik START-nya yang bener!'],
-    en:['Hi! I am Passy!','USB detected!','Ready to passthrough!','Do not pick the wrong disk!','Press the right START!']
-  };
-  function line(){var l=(document.documentElement.lang||'id').slice(0,2);var arr=LINES[l]||LINES.id;return arr[Math.floor(Math.random()*arr.length)];}
-  function burst(host){
-    if(reducing) return;
-    var r=host.getBoundingClientRect();
-    for(var i=0;i<8;i++){
-      var s=document.createElement('div');
-      s.className='burst-star';
-      s.style.left=(r.left+r.width/2)+'px';
-      s.style.top=(r.top+r.height*0.35)+'px';
-      s.style.background=COLORS[i%COLORS.length];
-      document.body.appendChild(s);
-      var ang=(Math.PI*2/8)*i+Math.random()*.5, dist=60+Math.random()*70;
-      var dx=Math.cos(ang)*dist, dy=Math.sin(ang)*dist;
-      var anim=s.animate([
-        {transform:'translate(0,0) rotate(0deg) scale(1)',opacity:1},
-        {transform:'translate('+dx+'px,'+dy+'px) rotate(170deg) scale(.2)',opacity:0}
-      ],{duration:750+Math.random()*350,easing:'cubic-bezier(.2,.8,.3,1)'});
-      anim.onfinish=(function(el){return function(){el.remove();};})(s);
-    }
-  }
-  function say(host){
-    var wrap=host.parentElement; if(!wrap) return;
-    var old=wrap.querySelector('.mascot-bubble'); if(old) old.remove();
-    var b=document.createElement('div');
-    b.className='mascot-bubble';
-    b.textContent=line();
-    wrap.appendChild(b);
-    setTimeout(function(){b.remove();},2300);
-  }
-  mascots.forEach(function(m){
-    m.addEventListener('click',function(){
-      if(!reducing){
-        m.animate([
-          {transform:m.style.transform+' scale(1)'},
-          {transform:m.style.transform+' rotate(360deg) scale(1.12)'},
-          {transform:m.style.transform+' rotate(360deg) scale(1)'}
-        ],{duration:650,easing:'cubic-bezier(.3,1.4,.4,1)'});
-      }
-      burst(m);
-      say(m);
-    });
-  });
-  function trick(){
-    var m=mascots[0]; if(!m) return;
-    m.animate([
-      {transform:m.style.transform},
-      {transform:m.style.transform+' translateY(-26px) rotate(6deg)'},
-      {transform:m.style.transform}
-    ],{duration:520,easing:'cubic-bezier(.3,1.6,.4,1)'});
-    setTimeout(trick,6000+Math.random()*5000);
-  }
-  if(!reducing) setTimeout(trick,3500);
-})();
-</script>
 </body>
 </html>
