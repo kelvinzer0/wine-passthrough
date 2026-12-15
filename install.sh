@@ -25,8 +25,8 @@
 # /opt/wine-patched, memberi CAP_SYS_RAWIO, dan (opsional) membuat symlink.
 set -euo pipefail
 
-URL="https://github.com/kelvinzer0/wine/releases/download/wine-passthrough-12.0-rc2.2/wine-patched.tar.gz"
-SHA256="fd4343dd0c742af93f3967df297c1b687c583e7b3064e4052576160e29043d53"
+URL="https://github.com/kelvinzer0/wine/releases/download/wine-passthrough-12.0-rc2.3/wine-patched.tar.gz"
+SHA256="82bcb9c8e2029fbbc3f561ed09384a33620067f709ac80adb657d7031ed6ae66"
 CACHE="${WINE_PASSTHROUGH_CACHE:-/var/cache/wine-passthrough/wine-patched.tar.gz}"
 
 if [ "$(id -u)" -ne 0 ]; then
